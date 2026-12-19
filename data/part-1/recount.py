@@ -26,18 +26,58 @@ The permutation tests are exact: every split of the notes between the two period
 'after' minus 'before', two-sided). The study's own report used 10,000 random shuffles and corrected with Holm over a
 family of 21 tests; the corrected values are in the case study, not here.
 
+The 95% intervals were added after v1.0. For a difference of means the notes are resampled within each period, with
+repetition, 10,000 times from a fixed seed, and the interval runs between the 2.5th and the 97.5th percentile. For
+the sign test it is the exact (Clopper-Pearson) interval of the share. They are not corrected for the number of
+tests, and on groups this small they are rough: percentile intervals tend to come out too narrow. Where an interval
+and its test (uncorrected p against 0.05) do not say the same thing, both are printed and a line says so.
+
 Usage: python3 recount.py        (standard library only)
 """
 import csv
 import itertools
 import math
 import os
+import random
 import statistics
 from collections import Counter
 from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SAME_MEDIUM = ("2026-10-01", "2026-10-18")
+SEED, RESAMPLES, MAX_DISCARDED = 20261219, 10000, 100
+
+
+def intervals(draw, names):
+    """95% percentile intervals by resampling. `draw(rng)` makes one resample and returns one value per name, None
+    where the quantity is not defined. Every name keeps its first 10,000 defined values; sorted, the interval is
+    v[250] to v[9749]. More than 100 undefined before that: no interval. `draw` always takes the same number of
+    random() calls, so each name gets what it would get from a generator of its own started at the same seed."""
+    rng = random.Random(SEED)
+    vals, bad, running = {k: [] for k in names}, dict.fromkeys(names, 0), list(names)
+    while running:
+        out = draw(rng)
+        for k in list(running):
+            if out[k] is None:
+                bad[k] += 1
+                if bad[k] > MAX_DISCARDED:
+                    running.remove(k)
+            else:
+                vals[k].append(out[k])
+                if len(vals[k]) == RESAMPLES:
+                    running.remove(k)
+    res = {}
+    for k in names:
+        v = sorted(vals[k])
+        res[k] = (v[250], v[9749], bad[k]) if len(v) == RESAMPLES else (None, None, bad[k])
+    return res
+
+
+def pick(xs, rng):
+    """One resample of a list, same size, with repetition. Only random() is used: its sequence is the same on every
+    Python version."""
+    n = len(xs)
+    return [xs[int(rng.random() * n)] for _ in range(n)]
 
 
 def read(name):
@@ -85,6 +125,43 @@ def show(label, a, b, test):
     d, hit, splits = test(a, b)
     print(f"{label}\n    before: {side(a)}\n    after:  {side(b)}\n"
           f"    diff {d:+.3f} exact p {hit / splits:.6f} ({hit:,} of {splits:,} splits)")
+
+    def draw(rng):
+        ra = pick(a, rng)                    # first the notes of 'before', then those of 'after'
+        rb = pick(b, rng)
+        return {"diff": math.fsum(rb) / len(rb) - math.fsum(ra) / len(ra)}
+    lo, hi, bad = intervals(draw, ["diff"])["diff"]
+    # the rule fixed before any interval was computed: both are printed, and a disagreement is said, not settled
+    agree = (lo > 0 or hi < 0) == (hit / splits < 0.05)
+    print(f"    95% interval of the difference {two(lo)} to {two(hi)} (resampling the notes of each period; "
+          f"{bad} discarded)" + ("" if agree else "\n    the interval leaves zero out and the test does not pass at "
+                                 "0.05, or the other way round: they disagree"))
+
+
+def two(x):
+    return f"{round(x, 2) + 0.0:.2f}"
+
+
+def exact_share(x, n, tail=0.025):
+    """Clopper-Pearson interval of a share x of n, by bisection on the exact binomial tails."""
+    def upper_tail(p):                       # P(X >= x)
+        return math.fsum(math.comb(n, j) * p ** j * (1 - p) ** (n - j) for j in range(x, n + 1))
+
+    def lower_tail(p):                       # P(X <= x)
+        return math.fsum(math.comb(n, j) * p ** j * (1 - p) ** (n - j) for j in range(0, x + 1))
+
+    def solve(f, rising):
+        a, b = 0.0, 1.0
+        for _ in range(200):
+            m = (a + b) / 2
+            if (f(m) < tail) == rising:
+                a = m
+            else:
+                b = m
+        return (a + b) / 2
+    low = 0.0 if x == 0 else solve(upper_tail, True)
+    high = 1.0 if x == n else solve(lower_tail, False)
+    return low, high
 
 
 def values(rows, col, minus=None, plus=None):
@@ -183,6 +260,9 @@ def main():
     p = min(1.0, 2 * sum(math.comb(n, j) for j in range(low + 1)) / 2 ** n)
     print(f"  missed, per note: Opus misses more on {more_o}, Fable on {more_f}, the same on {len(notes) - n}; "
           f"exact two-sided sign test n {n} p {p:.2e}")
+    lo, hi = exact_share(more_o, n)
+    print(f"  share of those {n} notes where Opus misses more: {100 * more_o / n:.0f}%, exact 95% interval "
+          f"{100 * lo:.0f}% to {100 * hi:.0f}% (Clopper-Pearson)")
 
     print("\n9. Opus against Fable: time and calls")
     mmss = lambda s: f"{s // 60}m{s % 60:02d}s"

@@ -70,17 +70,22 @@ direction, with uncorrected p < 0.10, on the rates per 100 places printed in a *
 "before" side is only the notes of 1-18 October, when the work was already carried in letters. A kind needs 8 notes
 with a value on each side to be tested at all. Anything else is "not visible", which is not "equal".
 
+**Intervals, added after v1.0.** Next to a test, the difference of the two means now has a 95% interval, from
+resampling the notes of each period 10,000 times. The intervals are not corrected for the number of tests; what
+counts as visible is still decided by the corrected p. On groups this small they are rough, and tend to come out too
+narrow.
+
 Two groups reach every minimum on rounds and on stopped defects: fixes on all systems, and **fixes to the production
 system** (22 before and 14 after). Only the second shows a visible difference.
 
 ### After the reviewer, a fix went through more recorded correction rounds
 
-| fixes to the production system | before | after | corrected p |
-|---|---|---|---|
-| rounds | 6 in 20 fixes (mean 0.30) | 17 in 14 (1.21) | 0.0096 |
-| rounds, without those recorded only in the note itself | 2 in 20 (0.10) | 14 in 14 (1.00) | 0.0021 |
-| same medium: rounds | 1 in 11 (0.09) | 17 in 14 (1.21) | not corrected: 0.0004 |
-| same medium: rounds per 100 places printed | 0.12 | 2.47 | not corrected: 0.0015 |
+| fixes to the production system | before | after | corrected p | difference of the means (95% interval) |
+|---|---|---|---|---|
+| rounds | 6 in 20 fixes (mean 0.30) | 17 in 14 (1.21) | 0.0096 | 0.91 (0.45 to 1.39) |
+| rounds, without those recorded only in the note itself | 2 in 20 (0.10) | 14 in 14 (1.00) | 0.0021 | 0.90 (0.49 to 1.36) |
+| same medium: rounds | 1 in 11 (0.09) | 17 in 14 (1.21) | not corrected: 0.0004 | 1.12 (0.69 to 1.57) |
+| same medium: rounds per 100 places printed | 0.12 | 2.47 | not corrected: 0.0015 | 2.35 (1.12 to 4.14) |
 
 On fixes to the production system, the 14 delivered after a reviewer agent was placed before delivery went through
 **17 recorded correction rounds** (12 of the 14 had at least one); the 20 delivered before that have a record (of 22)
@@ -94,19 +99,26 @@ and reviewer (10 written by the author, 4 by the reviewer) and 3 only in the not
 ### On defects found after delivery, the study could not tell the two periods apart
 
 On defects found in the 14 days after delivery, the study could not tell the two periods apart: **no test passed its
-threshold**, in any kind of work. For the fixes to the production system with a value (15 before, 13 after) the mean
-goes from 0.53 to 0.08 defects per fix, and the test does not pass (p 0.12 before correction). When the later defects
-that the record could not tie to one delivery are added, the two means are level (1.00 and 0.92).
+threshold**, in any kind of work. For the fixes to the production system with a value (15 before, 13 after: for the
+others no source of the count was found, and they are not counted as 0) the mean goes from 0.53 to 0.08 defects per
+fix, and the test does not pass (p 0.12 before correction). When the later defects that the record could not tie to
+one delivery are added, the two means are level (1.00 and 0.92).
+
+Here the interval and the test do not say the same thing. The 95% interval of the difference runs from -0.98 to
+-0.05 and leaves zero out, while the test does not pass. Both are reported, and the comparison stays not visible.
+Only 1 of the 13 fixes after has such a defect, so the resampled "after" side hardly varies and the interval comes
+almost only from the "before" side: the case in which these intervals come out too narrow. With the defects the
+record could not tie added, the interval runs from -1.07 to 0.99.
 
 So the record shows the reviewer being used before delivery. It does not show fewer defects after it.
 
 ### Defects stopped before delivery: visible, with a reservation
 
-The defects stopped before delivery on the same fixes go from a mean of 0.70 to 3.86 (corrected p 0.0072), and meet
-all four conditions. But 27 of the 54 "after" items, and 5 of the 14 before, are recorded only in the release note
-itself. Without them the means are 0.45 and 1.93, in the same direction, with a p of 0.013 that
-would not pass the correction. This variant was not among the tests fixed in advance; it is reported so that the
-result above is not read for more than it holds.
+The defects stopped before delivery on the same fixes go from a mean of 0.70 to 3.86 (corrected p 0.0072; 95%
+interval of the difference 1.73 to 4.54), and meet all four conditions. But 27 of the 54 "after" items, and 5 of the
+14 before, are recorded only in the release note itself. Without them the means are 0.45 and 1.93, in the same
+direction (interval 0.31 to 2.82), with a p of 0.013 that would not pass the correction. This variant was not among
+the tests fixed in advance; it is reported so that the result above is not read for more than it holds.
 
 ### The other kinds of work
 
@@ -142,7 +154,8 @@ record and Opus 120**. Opus had fewer of its own items rejected by the merge (29
 33 batches sooner (247 minutes against 331 in all).
 
 Per note, Opus left out more items than Fable on 63 notes and Fable more than Opus on 14; on 80 they left out the
-same number. The exact sign test fixed in advance gives p 1.4 × 10⁻⁸ on those 77 notes. Four of Opus's 29 rejected
+same number. The exact sign test fixed in advance gives p 1.4 × 10⁻⁸ on those 77 notes: Opus left out more on 82% of
+them (exact 95% interval 71% to 90%). Four of Opus's 29 rejected
 items are a reading no rule decided (the one range in the tables); counted the other way they are 25, and the test
 does not change side.
 
@@ -167,7 +180,8 @@ was Opus; both facts are limits.
   model) each recounted the numbers above with a program of their own, with exact permutation tests in place of the
   study's 10,000 random shuffles. The corrected p values
   are the study's; the others are the exact ones. The items confirmed and rejected per model come from the study's
-  own tables and were not recounted from the readers' sheets.
+  own tables and were not recounted from the readers' sheets. The intervals were recounted too: the recounter's own
+  program, written apart, gives the same limits.
 - **79 runs**, all on a subscription: 2 for a pilot that counts for nothing, and 77 for the batches, with the
   repeats.
 
@@ -190,6 +204,10 @@ was Opus; both facts are limits.
 - **The same search budget on both sides.** The "after" material is denser: a cap cut the search on 42 of the 43 notes
   after, against 68 of the 114 before in the run on the seven days up to the note and 72 in the run after it. A count
   on the "after" side is more often a lower bound.
+- **The intervals are rough.** They are percentile intervals on groups of 11 to 20 notes, added after v1.0 and not
+  corrected for the number of tests. They describe which notes were drawn, not the readers' errors. Run again by
+  the recounter with two other seeds, no limit of the series moved by more than 0.10, and no percentage by more than
+  one point.
 - **Two of the 22 earlier fixes** have no usable source for their rounds and are out.
 - **Who named a defect** is the two readers' reading, merged, not a recorded field. After the cut the developer
   worked in sessions that no longer exist, so the developer's own checks by hand in that period are not in the record.
@@ -203,8 +221,8 @@ was Opus; both facts are limits.
 ## Data
 
 Three tables, with no file names, no quotes and no places, and a script that recounts from them the counts, the
-means and the uncorrected tests of Results and of the model comparison ([`recount.py`](data/part-1/recount.py), standard library only). The
-corrected p values and the figures of Method and Limits are the study's:
+means, the uncorrected tests and the intervals of Results and of the model comparison ([`recount.py`](data/part-1/recount.py), standard
+library only). The corrected p values and the figures of Method and Limits are the study's:
 
 - [`notes.tsv`](data/part-1/notes.tsv): the 157 notes, with date, period, kind, system, the merged counts, the places the search printed, and
   each model's items confirmed, rejected and left out;

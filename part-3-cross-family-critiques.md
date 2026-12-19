@@ -98,8 +98,9 @@ On the 12 critiques read by both readers (8 Kimi, 4 Anthropic), the OpenAI-famil
 **Pairing and agreement on the 12 common critiques:**
 
 - **Pairs:** 142 of 150 total units (94.7%; 142 pairs + 2 unpaired OpenAI-family rows + 6 unpaired Google-family rows). Of the 142 pairs, 132 paired by label and 10 by quote (0 quotes not found).
-- **Outcome agreement:** 137/142 (96.5%), Cohen's kappa = **0.9232**.
-- **Type agreement:** 86/142 (60.6%), Cohen's kappa = **0.4991**.
+- **Outcome agreement:** 137/142 (96.5%), Cohen's kappa = **0.9232** (95% interval 0.84 to 0.98).
+- **Type agreement:** 86/142 (60.6%), Cohen's kappa = **0.4991** (95% interval 0.35 to 0.62).
+- **Difference between the two kappas** (outcome minus type), taken inside each resample: 95% interval 0.27 to 0.57, which leaves zero out.
 - **Agreement on both:** 83/142 (58.5%), leaving **59 unresolved pairs** (47 Kimi, 12 Anthropic): 54 disagree on `type` only, 3 on `outcome` only, and 2 on both.
 
 **What follows is plain:** on the same 12 critiques, the two readers record almost the same outcomes (`taken` 70.1% vs 71.6%, kappa 0.9232), so **outcomes can be compared across families** on the outcome-agreed base of Section 3.2 (within the exclusions and limits below). On `type`, they diverge sharply (kappa 0.4991; `security` 34.7% vs 14.2%, `test` 12.5% vs 36.5%), so **types cannot be compared across families**, because for Google and OpenAI the critic's family and the reader coincide.
@@ -133,6 +134,7 @@ Most `not_taken` findings (**17 of 26**, 65.4%) are re-measurements waiting for 
 11. **Changing rules and overlapping roles.** Critiques were written at different dates, on different asset versions, and under different house rules (the rule for public texts came later). Both readers also wrote other critiques in the material, and 4 critiques are by the recounter; the recount is mechanical.
 12. **The reasons were grouped by one agent, with no script.** The 4 groups of Section 3.5 are the squad lead's reading of the written reasons; the recount redid the table, not the grouping.
 13. **No person checked a sample of the readings.** The readers and the recounter are AI models.
+14. **The intervals rest on 12 critiques.** They were added after v1.0: the 12 critiques are resampled 10,000 times, each with all its pairs, and the interval runs between the 2.5th and the 97.5th percentile. Twelve groups are few, so the intervals are rough and tend to come out too narrow. They describe which critiques were drawn, not the readers' errors, and they are on the counting program's kappas (0.9232 and 0.4991), not on those of limit 8. The recounter redid them with its own program and found the same limits; run again with two other seeds, no limit of the series moved by more than 0.10, and no percentage by more than one point.
 
 ## 5. Data
 
@@ -142,7 +144,8 @@ standard library only):
 - [`units.tsv`](data/part-3/units.tsv): the 150 units on the 12 critiques read by both readers, that is 142 pairs and 8 unpaired rows, with
   each reader's outcome and type, the critic's family, and how the pair was made.
 
-The script gives each reader's rows, the pairing, the agreement and the two kappas. The pairing needs the critiques'
+The script gives each reader's rows, the pairing, the agreement, the two kappas and their intervals. The pairing needs
+the critiques'
 text and is not redone: the table holds its result, with the one wrong pair of limit 8. The per-family counts of
 Sections 3.1 to 3.3, which also rest on the 21 critiques read by one reader, and the reasons of Section 3.5 are not in
 the table. The critiques, the readers' quotes and the assets stay private.

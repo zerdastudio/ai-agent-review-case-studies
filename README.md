@@ -36,8 +36,8 @@ measure.
 
 On fixes to the production system, the 14 delivered after a reviewer agent was placed before delivery went through 17
 recorded correction rounds (12 of the 14 had at least one); the 20 delivered before that have a record (of 22) went
-through 6 (5 of the 20). On defects found in the 14 days after delivery, the study could not tell the two periods
-apart: no test passed its threshold.
+through 6 (5 of the 20): 0.91 rounds more per fix (95% interval 0.45 to 1.39). On defects found in the 14 days after
+delivery, the study could not tell the two periods apart: no test passed its threshold.
 
 The production system is one part of the project, the one that turns orders into finished tasks. Of the 157
 deliveries, 84 are fixes, and 36 of those are fixes to the production system alone: 22 before the reviewer
@@ -55,8 +55,8 @@ better work.
 
 *949 defects in 529 review letters between two AI agents.*
 
-Of the 834 defects with an agreed outcome, 738 (88%) were fixed and closed by the reviewer; 545 of the 883 defects
-seen by both readers (62%) were in letters that did not stop the delivery.
+Of the 834 defects with an agreed outcome, 738 (88%; 95% interval 84% to 92%) were fixed and closed by the reviewer;
+545 of the 883 defects seen by both readers (62%; 54% to 70%) were in letters that did not stop the delivery.
 
 "Fixed" means the reviewer closed the defect in a letter: it measures the review process, not the quality of the fix.
 
@@ -67,9 +67,10 @@ the ones flagged, not how many were missed.
 
 *33 critiques on 8 technical assets, by critics of four model families.*
 
-On the same 12 critiques, two readers of different families agree on what the author did with a finding (kappa 0.92)
-but not on what kind of finding it is (kappa 0.50): outcomes can be compared across families, within the exclusions
-and limits; types cannot. The case does not attribute any difference to the model family.
+On the same 12 critiques, two readers of different families agree on what the author did with a finding (kappa 0.92,
+95% interval 0.84 to 0.98) but not on what kind of finding it is (kappa 0.50, 0.35 to 0.62): outcomes can be compared
+across families, within the exclusions and limits; types cannot. The case does not attribute any difference to the
+model family.
 
 **Its limit:** the family cannot be separated from the asset, the task and the date. The 0.50 is 0.49 once one wrong
 pair is corrected (limit 8 of the case).
@@ -92,8 +93,10 @@ Each part lists its own. These hold for all three:
 - **The recounter is not independent.** It is the project's reviewer agent. In part 2 it recounted the defects of its
   own letters, in part 1 it is the reviewer on the "after" side, and in part 3 it wrote 4 of the 33 critiques. As
   recounter it worked from tables; in part 1 it also checked the merge and corrected some classes, as that part says.
-- **No confidence intervals.** The parts give counts, means, tests and agreement figures on small groups: 14 and 20
-  fixes in part 1, 12 critiques in part 3.
+- **The intervals are rough.** The 95% intervals were added after v1.0, by resampling notes, letters and critiques.
+  The groups are small (14 and 20 fixes in part 1, 12 critiques in part 3), and the intervals are not corrected for
+  the number of tests. Run again with two other seeds, no limit moved by more than 0.10, and no percentage by more
+  than one point. In part 1 one interval and its test do not say the same thing; both are reported there.
 - **The sources stay private.** The letters, chats and critiques behind the counts are not published. A reader can
   recount every table, and cannot check how an item was classified in the first place.
 
@@ -107,7 +110,8 @@ Each part lists its own. These hold for all three:
 
 ## Recounting the numbers
 
-Each part has a folder with its tables and one script, standard library only. They were run on Python 3.12 and 3.14.
+Each part has a folder with its tables and one script, standard library only. They were run on Python 3.12 and 3.14,
+and take a few seconds each.
 
 ```
 python3 data/part-1/recount.py    # expected output: data/part-1/recount_output.txt
@@ -139,6 +143,11 @@ agreement between the two readers for part 3. Each part says what its tables can
 - **formation, squad**: a group of agents with fixed roles; a squad is one named formation.
 - **fingerprint**: the SHA-256 of a file, used to say exactly which version a text is about.
 - **Cohen's kappa**: agreement between two readers beyond what chance would give; 1 is full agreement, 0 is chance.
+
+## Versions
+
+- **v1.0**: the three parts, their tables and their scripts.
+- **v1.1**: 95% intervals added to the three scripts and to the texts. No number of v1.0 changed.
 
 ## License
 

@@ -10,16 +10,55 @@ is already done in defects.tsv and is not redone here. The 24 letters left out o
 same-label defects the pairing left unpaired, are facts of the selection and of the pairing: they are not in the
 tables.
 
+The 95% intervals were added after v1.0. The 529 letters are resampled with repetition, 10,000 times from a fixed
+seed, each with all its defects, and the interval runs between the 2.5th and the 97.5th percentile. Defects of one
+letter are not independent of each other, so the letter is what is resampled. Percentile intervals tend to come out
+too narrow.
+
 Usage: python3 recount.py        (standard library only)
 """
 import csv
 import os
+import random
 import statistics
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUTCOMES = ["fixed", "unfounded", "accepted", "superseded", "unresolved"]
 STOP = {"does_not_pass", "mixed"}
+SEED, RESAMPLES, MAX_DISCARDED = 20261219, 10000, 100
+
+
+def intervals(draw, names):
+    """95% percentile intervals by resampling. `draw(rng)` makes one resample and returns one value per name, None
+    where the quantity is not defined. Every name keeps its first 10,000 defined values; sorted, the interval is
+    v[250] to v[9749]. More than 100 undefined before that: no interval. `draw` always takes the same number of
+    random() calls, so each name gets what it would get from a generator of its own started at the same seed."""
+    rng = random.Random(SEED)
+    vals, bad, running = {k: [] for k in names}, dict.fromkeys(names, 0), list(names)
+    while running:
+        out = draw(rng)
+        for k in list(running):
+            if out[k] is None:
+                bad[k] += 1
+                if bad[k] > MAX_DISCARDED:
+                    running.remove(k)
+            else:
+                vals[k].append(out[k])
+                if len(vals[k]) == RESAMPLES:
+                    running.remove(k)
+    res = {}
+    for k in names:
+        v = sorted(vals[k])
+        res[k] = (v[250], v[9749], bad[k]) if len(v) == RESAMPLES else (None, None, bad[k])
+    return res
+
+
+def pick(xs, rng):
+    """One resample of a list, same size, with repetition. Only random() is used: its sequence is the same on every
+    Python version."""
+    n = len(xs)
+    return [xs[int(rng.random() * n)] for _ in range(n)]
 
 
 def read(name):
@@ -36,6 +75,18 @@ def kappa(a, b):
 
 def pct(x, y):
     return f"{x} of {y} ({100 * x / y:.0f}%)"
+
+
+def exact_kappa(a, b):
+    """Cohen's kappa, the formula of kappa() on whole counts: None where it is not defined."""
+    n, same = len(a), sum(x == y for x, y in zip(a, b))
+    left, right = Counter(a), Counter(b)
+    chance = sum(c * right[v] for v, c in left.items())
+    return None if n == 0 or chance == n * n else (n * same - chance) / (n * n - chance)
+
+
+def two(x):
+    return f"{round(x, 2) + 0.0:.2f}"
 
 
 def main():
@@ -126,6 +177,34 @@ def main():
     for key, n in sorted(result.items()):
         print(f"   {key}: {n}")
     print("   settled two against one, by outcome:", dict(sorted(settled.items())))
+
+    print(f"\n== 95% intervals, resampling the {len(letters)} letters (added after v1.0)")
+    of_letter = {k: [] for k in letters}                     # the letters in the order of letters.tsv
+    for d in pairs:
+        of_letter[d["letter"]].append((d["outcome_A"], d["outcome_B"], d["weight_A"], d["weight_B"], d["kind_A"],
+                                       d["kind_B"], letters[d["letter"]]["verdict"] not in STOP))
+    groups = list(of_letter.values())
+
+    def measure(rows):
+        oa, ob, wa, wb, ka, kb, free = zip(*rows) if rows else ((),) * 7
+        agreed_o = [x for x, y in zip(oa, ob) if x == y]
+        return {"kappa of the outcome": exact_kappa(oa, ob), "kappa of the weight": exact_kappa(wa, wb),
+                "kappa of the kind": exact_kappa(ka, kb),
+                "fixed, of the defects with an agreed outcome":
+                    agreed_o.count("fixed") / len(agreed_o) if agreed_o else None,
+                "defects in letters that did not stop the delivery": sum(free) / len(free) if free else None}
+    whole = measure([r for g in groups for r in g])
+    for field in ("outcome", "weight", "kind"):                # the same numbers as printed above
+        printed = kappa([d[field + "_A"] for d in pairs], [d[field + "_B"] for d in pairs])[1]
+        assert abs(whole[f"kappa of the {field}"] - printed) < 1e-9
+    found = intervals(lambda rng: measure([r for g in pick(groups, rng) for r in g]), list(whole))
+    for name, (lo, hi, bad) in found.items():
+        if lo is None:
+            print(f"   {name}: no interval, more than {MAX_DISCARDED} resamples where it is not defined")
+        elif name.startswith("kappa"):
+            print(f"   {name}: {two(lo)} to {two(hi)} ({bad} discarded)")
+        else:
+            print(f"   {name}: {100 * lo:.0f}% to {100 * hi:.0f}% ({bad} discarded)")
 
 
 if __name__ == "__main__":

@@ -53,3 +53,10 @@
    one reader accepted: third: not_a_defect: 1
    one reader unfounded: third: not_a_defect: 1
    settled two against one, by outcome: {'fixed': 28, 'superseded': 6, 'unfounded': 1, 'unresolved': 7}
+
+== 95% intervals, resampling the 529 letters (added after v1.0)
+   kappa of the outcome: 0.68 to 0.87 (0 discarded)
+   kappa of the weight: 0.84 to 0.98 (0 discarded)
+   kappa of the kind: 0.78 to 0.88 (0 discarded)
+   fixed, of the defects with an agreed outcome: 84% to 92% (0 discarded)
+   defects in letters that did not stop the delivery: 54% to 70% (0 discarded)

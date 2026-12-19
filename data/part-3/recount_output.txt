@@ -18,3 +18,8 @@ critiques read by both readers: 12 {'Anthropic': 4, 'Kimi': 8}
   type: 86/142 (60.6%), Cohen's kappa 0.4991
   both: 83/142 (58.5%)
   unresolved pairs 59 {'Anthropic': 12, 'Kimi': 47}: type only 54, outcome only 3, both 2
+
+4. 95% intervals, resampling the 12 critiques (added after v1.0)
+  kappa of the outcome: 0.84 to 0.98 (0 discarded)
+  kappa of the type: 0.35 to 0.62 (0 discarded)
+  difference, outcome minus type: 0.27 to 0.57 (0 discarded)

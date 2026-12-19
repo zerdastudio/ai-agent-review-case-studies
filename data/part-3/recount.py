@@ -12,15 +12,54 @@ The table holds no file names, no labels and no quotes. The pairing needs the cr
 here: the table holds its result, including the one wrong pair the case reports in its limits. The counts on the
 21 critiques read by one reader only, and the reasons of the findings not taken, are not in the table.
 
+The 95% intervals were added after v1.0. The 12 critiques are resampled with repetition, 10,000 times from a fixed
+seed, each with all its pairs, and the interval runs between the 2.5th and the 97.5th percentile. The difference
+between the two kappas is taken inside each resample. Twelve critiques are few: the intervals are rough, and
+percentile intervals tend to come out too narrow.
+
 Usage: python3 recount.py        (standard library only)
 """
 import csv
 import os
+import random
 from collections import Counter
 from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 READERS = (("openai_reader", "OpenAI-family reader"), ("google_reader", "Google-family reader"))
+SEED, RESAMPLES, MAX_DISCARDED = 20261219, 10000, 100
+
+
+def intervals(draw, names):
+    """95% percentile intervals by resampling. `draw(rng)` makes one resample and returns one value per name, None
+    where the quantity is not defined. Every name keeps its first 10,000 defined values; sorted, the interval is
+    v[250] to v[9749]. More than 100 undefined before that: no interval. `draw` always takes the same number of
+    random() calls, so each name gets what it would get from a generator of its own started at the same seed."""
+    rng = random.Random(SEED)
+    vals, bad, running = {k: [] for k in names}, dict.fromkeys(names, 0), list(names)
+    while running:
+        out = draw(rng)
+        for k in list(running):
+            if out[k] is None:
+                bad[k] += 1
+                if bad[k] > MAX_DISCARDED:
+                    running.remove(k)
+            else:
+                vals[k].append(out[k])
+                if len(vals[k]) == RESAMPLES:
+                    running.remove(k)
+    res = {}
+    for k in names:
+        v = sorted(vals[k])
+        res[k] = (v[250], v[9749], bad[k]) if len(v) == RESAMPLES else (None, None, bad[k])
+    return res
+
+
+def pick(xs, rng):
+    """One resample of a list, same size, with repetition. Only random() is used: its sequence is the same on every
+    Python version."""
+    n = len(xs)
+    return [xs[int(rng.random() * n)] for _ in range(n)]
 
 
 def kappa(pairs):
@@ -33,6 +72,10 @@ def kappa(pairs):
 
 def rate(x, y):
     return f"{x}/{y} ({100 * x / y:.1f}%)"
+
+
+def two(x):
+    return f"{round(x, 2) + 0.0:.2f}"
 
 
 def main():
@@ -69,6 +112,27 @@ def main():
           f"type only {sum(o and not t for o, t in zip(same['outcome'], same['type']))}, "
           f"outcome only {sum(t and not o for o, t in zip(same['outcome'], same['type']))}, "
           f"both {sum(not o and not t for o, t in zip(same['outcome'], same['type']))}")
+
+    print(f"\n4. 95% intervals, resampling the {len(crit)} critiques (added after v1.0)")
+    groups = [[u for u in pairs if u["critique"] == c] for c in crit]    # in the order of units.tsv
+
+    def kappa_of(us, f):
+        try:
+            return kappa([(u[f"{f}_openai_reader"], u[f"{f}_google_reader"]) for u in us])
+        except ZeroDivisionError:              # one category only for both readers: not defined
+            return None
+
+    def draw(rng):
+        us = [u for g in pick(groups, rng) for u in g]
+        o, t = kappa_of(us, "outcome"), kappa_of(us, "type")
+        return {"kappa of the outcome": o, "kappa of the type": t,
+                "difference, outcome minus type": None if o is None or t is None else o - t}
+    names = ["kappa of the outcome", "kappa of the type", "difference, outcome minus type"]
+    for name, (lo, hi, bad) in intervals(draw, names).items():
+        if lo is None:
+            print(f"  {name}: no interval, more than {MAX_DISCARDED} resamples where it is not defined")
+        else:
+            print(f"  {name}: {two(lo)} to {two(hi)} ({bad} discarded)")
 
 
 if __name__ == "__main__":

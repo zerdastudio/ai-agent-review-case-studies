@@ -65,7 +65,8 @@ The two readers found 915 and 917 defects. **883 are the same defect** for both;
 | **together** | **834** |
 | the two readers disagree | 49 |
 
-Of the 834 defects with an agreed outcome, **738 (88%) were fixed and closed by the reviewer**. One was unfounded:
+Of the 834 defects with an agreed outcome, **738 (88%) were fixed and closed by the reviewer** (95% interval: 84% to
+92%). One was unfounded:
 after the author's answer, the reviewer withdrew it with a note at the top of the same letter, "point 2 was false:
 the live measurement is there… I had looked for it only inside that item".
 
@@ -81,7 +82,8 @@ the fix.
 
 Outcome columns count the pairs with an agreed outcome (319 and 515).
 
-**545 of the 883 defects (62%) were in letters that did not stop the delivery**, mostly "pass with notes" (513);
+**545 of the 883 defects (62%) were in letters that did not stop the delivery** (95% interval: 54% to 70%), mostly
+"pass with notes" (513);
 "all the others" also holds the unclear letters and those with no verdict (18 of the 545). A count of the letters
 that sent the work back sees 66 letters and misses them.
 
@@ -143,7 +145,8 @@ within the same calendar day.
   same when their quotes fall in the same block of text (from a heading or a blank line to the next), in order of
   position. The rule was fixed before reading the outcomes.
 - **Agreement**: on the defects, 0.930 (pairs over the union of both readers). On the outcome, 0.945, Cohen's kappa
-  0.78; on the weight 0.989, kappa 0.92; on the kind 0.882, kappa 0.83. The most frequent disagreement is "fixed"
+  0.78 (95% interval 0.68 to 0.87); on the weight 0.989, kappa 0.92 (0.84 to 0.98); on the kind 0.882, kappa 0.83
+  (0.78 to 0.88). The most frequent disagreement is "fixed"
   against "unresolved" (22 pairs), then "fixed" against "superseded" (12): whether a defect of a redesigned piece of
   work was fixed or superseded is a judgement the two readers made differently.
 - **The recounter**, the reviewer agent itself, recounted every number with its own script, written without reading
@@ -151,6 +154,9 @@ within the same calendar day.
   A variant of the block rule (a bold line also opens a block) gives the same output byte for byte.
 - **A third reader** from another vendor read alone the 64 defects where the outcome matters most (above); its output
   passed the same checks as the two readers'.
+- **Intervals, added after v1.0**: 95% percentile intervals from resampling the 529 letters 10,000 times, each letter
+  with all its defects, because the defects of one letter are not independent of each other. The recounter redid
+  them with its own program and found the same limits.
 
 ## Limits
 
@@ -163,6 +169,9 @@ within the same calendar day.
   not judge any outcome; the readers are neither the reviewer nor the author.
 - **No person checked a sample of the readings.** Every outcome was read by models: two sessions of one model on
   every defect, and a model of another vendor on 64.
+- **The intervals are rough.** Percentile intervals tend to come out too narrow, and they describe which letters were
+  drawn, not the readers' errors. Run again by the recounter with two other seeds, no limit of the series moved by
+  more than 0.10, and no percentage by more than one point.
 - **The border between a note and a defect** is the main source of the 66 defects seen by one reader only: the
   instructions exclude notes, but the readers kept some notes the letter gives a weight to, not always the same ones.
 - **Four defects** carry the same label for both readers but were quoted in two different blocks: the pairing rule
@@ -182,7 +191,8 @@ within the same calendar day.
 
 ## Data
 
-Three tables, with no file names and no quotes, and a script that recounts every number in Results from them
+Three tables, with no file names and no quotes, and a script that recounts every number in Results and every
+interval from them
 ([`recount.py`](data/part-2/recount.py), standard library only):
 - [`letters.tsv`](data/part-2/letters.tsv): the 529 letters, with date and verdict;
 - [`defects.tsv`](data/part-2/defects.tsv): the 949 defects, with each reader's outcome, weight, kind and days to closing, and whether both
