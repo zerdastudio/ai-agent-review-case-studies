@@ -23,7 +23,7 @@ The tables hold no file names, no quotes and no places. The items behind the cou
 letters and stay out; so the merge itself is not redone here.
 
 The permutation tests are exact: every split of the notes between the two periods is counted (difference of means,
-«after» minus «before», two-sided). The study's own report used 10,000 random shuffles and corrected with Holm over a
+'after' minus 'before', two-sided). The study's own report used 10,000 random shuffles and corrected with Holm over a
 family of 21 tests; the corrected values are in the case study, not here.
 
 Usage: python3 recount.py        (standard library only)
@@ -50,7 +50,7 @@ def num(v):
 
 
 def exact_counts(a, b):
-    """Exact two-sided permutation test on whole numbers: subsets of the «after» size, counted by their sum."""
+    """Exact two-sided permutation test on whole numbers: subsets of the 'after' size, counted by their sum."""
     pool = a + b
     n, nb, tot = len(pool), len(b), sum(pool)
     ways = [Counter() for _ in range(nb + 1)]
@@ -134,7 +134,7 @@ def main():
     show("  without the rounds recorded only at a line of the note",
          values(bef, "rounds", "rounds_note_line"), values(aft, "rounds", "rounds_note_line"), exact_counts)
 
-    print("\n3. the same, same medium only (the «before» notes of 2026-10-01..10-18 against the «after»)")
+    print("\n3. the same, same medium only (the 'before' notes of 2026-10-01..10-18 against the 'after')")
     show("  with the note-line rounds", values(befsm, "rounds"), values(aft, "rounds"), exact_counts)
     show("  without", values(befsm, "rounds", "rounds_note_line"), values(aft, "rounds", "rounds_note_line"),
          exact_counts)
@@ -205,7 +205,7 @@ def main():
     print(f"  the pilot (not counted): {pilot}")
 
     print("\n10. the other comparisons, described: notes with a value and means, before -> after"
-          "\n    (same medium: «before» notes of 2026-10-01..10-18 with a value)")
+          "\n    (same medium: 'before' notes of 2026-10-01..10-18 with a value)")
     for label, rs in (("fix, all systems", fixes), ("build", [r for r in notes if r["kind"] == "build"]),
                       ("change", [r for r in notes if r["kind"] == "change"])):
         b4 = [r for r in rs if r["period"] == "before"]

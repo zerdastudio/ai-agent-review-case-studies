@@ -12,7 +12,7 @@ notes 157: before 114, after 43; kinds {'build': 31, 'change': 25, 'fix': 84, 'm
     after:  n 14 sum 14 mean 1.00 median 1 notes with at least one 11
     diff +0.900 exact p 0.000054 (75,691 of 1,391,975,640 splits)
 
-3. the same, same medium only (the «before» notes of 2026-10-01..10-18 against the «after»)
+3. the same, same medium only (the 'before' notes of 2026-10-01..10-18 against the 'after')
   with the note-line rounds
     before: n 11 sum 1 mean 0.09 median 0 notes with at least one 1
     after:  n 14 sum 17 mean 1.21 median 1 notes with at least one 12
@@ -74,7 +74,7 @@ notes 157: before 114, after 43; kinds {'build': 31, 'change': 25, 'fix': 84, 'm
   the pilot (not counted): [('fable', '13m21s'), ('sonnet', '5m47s')]
 
 10. the other comparisons, described: notes with a value and means, before -> after
-    (same medium: «before» notes of 2026-10-01..10-18 with a value)
+    (same medium: 'before' notes of 2026-10-01..10-18 with a value)
   fix, all systems, rounds: 53 / 19 notes, mean 0.68 -> 1.58; same medium 19
   fix, all systems, rounds without note-line: 53 / 19 notes, mean 0.32 -> 1.26; same medium 19
   fix, all systems, stopped, lower end: 53 / 19 notes, mean 1.92 -> 4.00; same medium 19
