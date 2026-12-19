@@ -1,0 +1,95 @@
+notes 157: before 114, after 43; kinds {'build': 31, 'change': 25, 'fix': 84, 'measure': 3, 'docs': 11, 'infra': 3}
+
+1. fixes 84; fixes on the production system only 36: before 22 (rounds missing on 2), after 14 (missing on 0); before, dated 2026-10-01..2026-10-18 (same medium): 11
+
+2. rounds, fixes on the production system, main comparison (cut 2026-10-19)
+  with the note-line rounds
+    before: n 20 sum 6 mean 0.30 median 0 notes with at least one 5
+    after:  n 14 sum 17 mean 1.21 median 1 notes with at least one 12
+    diff +0.914 exact p 0.000768 (1,069,073 of 1,391,975,640 splits)
+  without the rounds recorded only at a line of the note
+    before: n 20 sum 2 mean 0.10 median 0 notes with at least one 2
+    after:  n 14 sum 14 mean 1.00 median 1 notes with at least one 11
+    diff +0.900 exact p 0.000054 (75,691 of 1,391,975,640 splits)
+
+3. the same, same medium only (the «before» notes of 2026-10-01..10-18 against the «after»)
+  with the note-line rounds
+    before: n 11 sum 1 mean 0.09 median 0 notes with at least one 1
+    after:  n 14 sum 17 mean 1.21 median 1 notes with at least one 12
+    diff +1.123 exact p 0.000376 (1,677 of 4,457,400 splits)
+  without
+    before: n 11 sum 1 mean 0.09 median 0 notes with at least one 1
+    after:  n 14 sum 14 mean 1.00 median 1 notes with at least one 11
+    diff +0.909 exact p 0.000793 (3,534 of 4,457,400 splits)
+  rounds per 100 places printed by the search (a note with no printed place has no rate)
+  rate, with
+    before: n 11 sum 1.33333 mean 0.12 median 0 notes with at least one 1
+    after:  n 14 sum 34.6149 mean 2.47 median 1.33333 notes with at least one 12
+    diff +2.351 exact p 0.001473 (6,565 of 4,457,400 splits)
+  rate, without
+    before: n 11 sum 1.33333 mean 0.12 median 0 notes with at least one 1
+    after:  n 14 sum 25.6983 mean 1.84 median 1.33333 notes with at least one 11
+    diff +1.714 exact p 0.001618 (7,213 of 4,457,400 splits)
+
+4. where the rounds of those fixes are recorded
+  before: 6 rounds; {'note_line': 4, 'chat': 1, 'letter_author_to_operator': 1}
+  after: 17 rounds; {'letter_author_to_reviewer': 10, 'letter_reviewer_to_author': 4, 'note_line': 3}
+
+5. defects found in the 14 days after delivery, fixes on the production system
+  escaped
+    before: n 15 sum 8 mean 0.53 median 0 notes with at least one 5
+    after:  n 13 sum 1 mean 0.08 median 0 notes with at least one 1
+    diff -0.456 exact p 0.121084 (4,533,628 of 37,442,160 splits)
+  escaped + untied
+    before: n 15 sum 15 mean 1.00 median 0 notes with at least one 7
+    after:  n 13 sum 12 mean 0.92 median 0 notes with at least one 5
+    diff -0.077 exact p 0.897300 (33,596,838 of 37,442,160 splits)
+
+6. defects stopped before delivery, fixes on the production system (lower end of the range;
+   the range is not in a fix)
+  with
+    before: n 20 sum 14 mean 0.70 median 0 notes with at least one 4
+    after:  n 14 sum 54 mean 3.86 median 4 notes with at least one 12
+    diff +3.157 exact p 0.000124 (173,196 of 1,391,975,640 splits)
+  without those recorded only at a line of the note
+    before: n 20 sum 9 mean 0.45 median 0 notes with at least one 4
+    after:  n 14 sum 27 mean 1.93 median 1 notes with at least one 9
+    diff +1.479 exact p 0.013120 (18,263,119 of 1,391,975,640 splits)
+
+7. who named the defects stopped before delivery (a description, no test)
+  all notes, before: 211 stopped; by the developer by hand 195, by the reviewer agent 5, other or not known 11
+  all notes, after: 254 stopped; by the developer by hand 0, by the reviewer agent 249, other or not known 5
+  fixes on the production system, before: 14 stopped; by the developer by hand 13, by the reviewer agent 0, other or not known 1
+  fixes on the production system, after: 54 stopped; by the developer by hand 0, by the reviewer agent 54, other or not known 0
+
+8. Opus against Fable, against the merged record
+  confirmed / rejected / missed: Fable 843 / 60 / 41; Opus 764 / 29 / 120
+  (the note with a range, ['N017'], is counted at its lower end)
+  missed, per note: Opus misses more on 63, Fable on 14, the same on 80; exact two-sided sign test n 77 p 1.41e-08
+
+9. Opus against Fable: time and calls
+  fable: launches 40, counted 37; time on the counted launches 331m23s; `open` calls there 1072; time with the two replaced first runs 351m01s; launches cut by a usage limit 4
+  opus: launches 38, counted 36; time on the counted launches 246m55s; `open` calls there 639; time with the two replaced first runs 259m53s; launches cut by a usage limit 3
+  batches 33; Opus took less time on 33
+  the pilot (not counted): [('fable', '13m21s'), ('sonnet', '5m47s')]
+
+10. the other comparisons, described: notes with a value and means, before -> after
+    (same medium: «before» notes of 2026-10-01..10-18 with a value)
+  fix, all systems, rounds: 53 / 19 notes, mean 0.68 -> 1.58; same medium 19
+  fix, all systems, rounds without note-line: 53 / 19 notes, mean 0.32 -> 1.26; same medium 19
+  fix, all systems, stopped, lower end: 53 / 19 notes, mean 1.92 -> 4.00; same medium 19
+  fix, all systems, stopped, upper end: 53 / 19 notes, mean 1.92 -> 4.00; same medium 19
+  fix, all systems, escaped: 50 / 18 notes, mean 0.62 -> 0.06; same medium 11
+  fix, all systems, escaped + untied: 50 / 18 notes, mean 1.12 -> 0.72; same medium 11
+  build, rounds: 17 / 11 notes, mean 1.18 -> 2.64; same medium 3
+  build, rounds without note-line: 17 / 11 notes, mean 0.53 -> 2.27; same medium 3
+  build, stopped, lower end: 17 / 11 notes, mean 4.06 -> 11.82; same medium 3
+  build, stopped, upper end: 17 / 11 notes, mean 4.29 -> 11.82; same medium 3
+  build, escaped: 19 / 11 notes, mean 0.74 -> 0.09; same medium 4
+  build, escaped + untied: 19 / 11 notes, mean 1.05 -> 0.18; same medium 4
+  change, rounds: 13 / 9 notes, mean 0.85 -> 1.44; same medium 4
+  change, rounds without note-line: 13 / 9 notes, mean 0.69 -> 1.00; same medium 4
+  change, stopped, lower end: 13 / 9 notes, mean 3.00 -> 3.44; same medium 4
+  change, stopped, upper end: 13 / 9 notes, mean 3.00 -> 3.44; same medium 4
+  change, escaped: 14 / 9 notes, mean 0.86 -> 0.00; same medium 3
+  change, escaped + untied: 14 / 9 notes, mean 1.43 -> 0.78; same medium 3

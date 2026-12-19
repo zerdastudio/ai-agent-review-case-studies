@@ -1,0 +1,55 @@
+== letters
+   529 letters, 2026-10-15 to 2026-11-20
+   pass_with_notes: 220
+   pass: 190
+   does_not_pass: 63
+   no_verdict: 33
+   unclear: 20
+   mixed: 3
+
+== defects
+   reader A 915, reader B 917, together 949; seen by both 883; one reader only: A 32, B 34
+   agreement on the defects (pairs over the union): 0.930
+
+== outcome, on the pairs
+   agreement 0.945, Cohen's kappa 0.78
+   fixed: 738
+   unfounded: 1
+   accepted: 11
+   superseded: 0
+   unresolved: 84
+   together (agreed): 834; the two readers disagree: 49
+   fixed: 738 of 834 (88%)
+      fixed / unresolved: 22
+      fixed / superseded: 12
+      accepted / unresolved: 9
+      accepted / fixed: 4
+      superseded / unresolved: 1
+      fixed / unfounded: 1
+
+== letters that stop the delivery and the others
+   stop the delivery: letters 66, with a defect (pair) 66, defects (pairs) 338, agreed 319: fixed 296, accepted 4, unfounded 0, unresolved 19 | unresolved share 6%
+   all the others: letters 463, with a defect (pair) 207, defects (pairs) 545, agreed 515: fixed 442, accepted 7, unfounded 1, unresolved 65 | unresolved share 13%
+   defects in letters that did not stop the delivery: 545 of 883 (62%); by verdict: {'pass_with_notes': 513, 'no_verdict': 6, 'unclear': 12, 'pass': 14}
+
+== weight and kind, on the pairs
+   weight: agreement 0.989, kappa 0.92; agreed 873: {'to_fix': 808, 'blocking': 65}
+   kind: agreement 0.882, kappa 0.83; agreed 779: {'code': 362, 'text': 183, 'security': 92, 'test': 92, 'process': 29, 'number': 14, 'other': 7}
+   blocking (both readers): 65; in letters that stop the delivery 57, in the others 8
+
+== days to closing, fixed for both readers with the same closing letter
+   729 defects: same day 703 of 729 (96%), median 0, max 11; fixed for both but closed by different letters: 9
+
+== third reader
+   items: 64; {'readers_disagree': 49, 'both_accepted_or_unfounded': 12, 'one_reader_accepted_or_unfounded': 3}
+   both accepted: all three agree: 6
+   both accepted: two against one (third: fixed): 3
+   both accepted: two against one (third: unresolved): 2
+   both unfounded: all three agree: 1
+   disagree: settled two against one: 42
+   disagree: stays disputed (third: fixed): 4
+   disagree: stays disputed (third: not_a_defect): 3
+   one reader accepted: same for both readings: 1
+   one reader accepted: third: not_a_defect: 1
+   one reader unfounded: third: not_a_defect: 1
+   settled two against one, by outcome: {'fixed': 28, 'superseded': 6, 'unfounded': 1, 'unresolved': 7}

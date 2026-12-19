@@ -1,0 +1,20 @@
+critiques read by both readers: 12 {'Anthropic': 4, 'Kimi': 8}
+
+1. every row of each reader on those critiques
+  OpenAI-family reader: 144 rows
+    outcome: taken 101/144 (70.1%); not_taken 19/144 (13.2%); partly 11/144 (7.6%); no_next 11/144 (7.6%); not_mentioned 2/144 (1.4%)
+    type: fact 52/144 (36.1%); security 50/144 (34.7%); test 18/144 (12.5%); wording 12/144 (8.3%); missing 11/144 (7.6%); other 1/144 (0.7%)
+  Google-family reader: 148 rows
+    outcome: taken 106/148 (71.6%); not_taken 20/148 (13.5%); no_next 13/148 (8.8%); partly 6/148 (4.1%); not_mentioned 3/148 (2.0%)
+    type: test 54/148 (36.5%); fact 41/148 (27.7%); security 21/148 (14.2%); missing 16/148 (10.8%); wording 11/148 (7.4%); other 4/148 (2.7%); public 1/148 (0.7%)
+
+2. pairing
+  pairs 142/150 (94.7%) of all units; by label 132, by quote 10
+  unpaired rows of the OpenAI-family reader: 2
+  unpaired rows of the Google-family reader: 6
+
+3. agreement on the pairs
+  outcome: 137/142 (96.5%), Cohen's kappa 0.9232
+  type: 86/142 (60.6%), Cohen's kappa 0.4991
+  both: 83/142 (58.5%)
+  unresolved pairs 59 {'Anthropic': 12, 'Kimi': 47}: type only 54, outcome only 3, both 2

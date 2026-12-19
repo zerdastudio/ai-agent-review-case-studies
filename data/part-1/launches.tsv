@@ -1,0 +1,80 @@
+launch	model	batch	counted	seconds	open_calls	cut
+1	fable	P	no	801	29	no
+2	sonnet	P	no	347	17	no
+3	fable	S01	yes	612	47	no
+4	opus	S01	yes	319	20	no
+5	fable	S02	yes	483	24	no
+6	opus	S02	yes	426	24	no
+7	fable	S03 first	no	601	39	no
+8	opus	S03 first	no	428	27	no
+9	fable	S03 redo	yes	594	36	no
+10	opus	S03 redo	yes	464	34	no
+11	fable	S04 first	yes	479	-	yes
+12	opus	S04 first	yes	515	-	yes
+13	fable	S04 b-order	yes	475	75	no
+14	opus	S04 b-order	yes	341	42	no
+15	fable	S05	yes	555	32	no
+16	opus	S05	yes	366	22	no
+17	fable	S06	yes	660	34	no
+18	opus	S06	yes	392	19	no
+19	fable	S07	yes	75	-	yes
+20	opus	S07	yes	646	36	no
+21	fable	S07 b-order	yes	779	57	no
+22	fable	S08	yes	634	41	no
+23	opus	S08	yes	518	33	no
+24	fable	S21	yes	472	22	no
+25	opus	S21	yes	356	7	no
+26	fable	S16	yes	473	11	no
+27	opus	S16	yes	307	5	no
+28	fable	S29 first	no	577	35	no
+29	opus	S29 first	no	350	7	no
+30	fable	S29r first	yes	26	-	yes
+31	opus	S29r first	yes	10	-	yes
+32	fable	S29r	yes	631	21	no
+33	opus	S29r	yes	440	13	no
+34	fable	S09	yes	769	61	no
+35	opus	S09	yes	717	53	no
+36	fable	S22	yes	399	28	no
+37	opus	S22	yes	304	14	no
+38	fable	S13	yes	974	41	no
+39	opus	S13	yes	832	32	no
+40	fable	S30	yes	481	22	no
+41	opus	S30	yes	267	14	no
+42	fable	S10	yes	748	51	no
+43	opus	S10	yes	589	29	no
+44	fable	S23	yes	591	26	no
+45	opus	S23	yes	331	8	no
+46	fable	S17	yes	467	7	no
+47	opus	S17	yes	297	4	no
+48	fable	S31	yes	626	28	no
+49	opus	S31	yes	356	8	no
+50	fable	S14	yes	706	41	no
+51	opus	S14	yes	607	34	no
+52	fable	S24 first	yes	199	-	yes
+53	opus	S24 first	yes	169	-	yes
+54	fable	S24	yes	403	18	no
+55	opus	S24	yes	267	8	no
+56	fable	S18	yes	531	24	no
+57	opus	S18	yes	317	10	no
+58	fable	S32	yes	581	36	no
+59	opus	S32	yes	406	7	no
+60	fable	S11	yes	955	63	no
+61	opus	S11	yes	852	43	no
+62	fable	S25	yes	490	31	no
+63	opus	S25	yes	351	11	no
+64	fable	S15	yes	713	24	no
+65	opus	S15	yes	500	10	no
+66	fable	S26	yes	409	16	no
+67	opus	S26	yes	258	9	no
+68	fable	S20	yes	626	37	no
+69	opus	S20	yes	345	9	no
+70	fable	S12	yes	688	39	no
+71	opus	S12	yes	663	40	no
+72	fable	S27	yes	485	27	no
+73	opus	S27	yes	394	13	no
+74	fable	S19	yes	321	14	no
+75	opus	S19	yes	277	8	no
+76	fable	S28	yes	371	19	no
+77	opus	S28	yes	282	10	no
+78	fable	S33	yes	402	19	no
+79	opus	S33	yes	334	10	no
