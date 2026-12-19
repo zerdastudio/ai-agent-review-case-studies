@@ -139,3 +139,10 @@ agreement between the two readers for part 3. Each part says what its tables can
 - **formation, squad**: a group of agents with fixed roles; a squad is one named formation.
 - **fingerprint**: the SHA-256 of a file, used to say exactly which version a text is about.
 - **Cohen's kappa**: agreement between two readers beyond what chance would give; 1 is full agreement, 0 is chance.
+
+## License
+
+The texts, the tables and the expected outputs are © 2026 Daniel Accatino, under
+[Creative Commons Attribution 4.0 International](LICENSE) (CC BY 4.0): they can be copied and adapted, with credit.
+The three `recount.py` scripts are under the [MIT license](LICENSE-CODE). [`CITATION.cff`](CITATION.cff) says how to
+cite the series.
