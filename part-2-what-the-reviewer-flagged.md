@@ -2,7 +2,7 @@
 
 *By Daniel Accatino · Zerda Studio*
 
-*Part 2 of 3 in the series ["Reviewing the work of AI agents"](README.md). Part 1: ["What a reviewer agent changed, and what it did not"](part-1-what-a-reviewer-changed.md). Part 3: ["Cross-Family Critiques on Technical Assets"](part-3-cross-family-critiques.md).*
+*Part 2 of 4 in the series ["Reviewing the work of AI agents"](README.md). Part 1: ["What a reviewer agent changed, and what it did not"](part-1-what-a-reviewer-changed.md). Part 3: ["Cross-Family Critiques on Technical Assets"](part-3-cross-family-critiques.md). Part 4: ["More readings, same rule"](part-4-more-readings-same-rule.md).*
 
 ## The question
 

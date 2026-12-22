@@ -1,0 +1,13 @@
+run	code	form	model	cost_usd	seconds
+1	dec20	one_call	Sonnet	0.5752	132.7
+2	dec20	one_call	Opus	0.4800	65.5
+3	round3	one_call	Opus	0.3915	77.1
+4	round3	one_call	Sonnet	0.2959	70.9
+5	dec20	use_the_time	Sonnet	0.5671	136.0
+6	dec20	use_the_time	Opus	0.6353	76.7
+7	dec20	loop	Sonnet	1.7392	427.3
+8	dec20	loop	Opus	2.6939	427.7
+9	dec20	loop	Fable	3.7716	458.6
+10	round3_2fixes	loop	Opus	2.5309	424.2
+11	round3_2fixes	loop	Sonnet	2.1936	404.7
+12	round3_2fixes	loop	Fable	5.5720	395.5

@@ -1,0 +1,68 @@
+1. the runs (12)
+  run  1: dec20         one_call     Sonnet 0.58 USD 133 s, cases 1, critics' items 1, new defects none
+  run  2: dec20         one_call     Opus   0.48 USD  66 s, cases 2, critics' items 2, new defects none
+  run  3: round3        one_call     Opus   0.39 USD  77 s, cases 2, critics' items 0, new defects L1, L2
+  run  4: round3        one_call     Sonnet 0.30 USD  71 s, cases 2, critics' items 0, new defects L1, L2
+  run  5: dec20         use_the_time Sonnet 0.57 USD 136 s, cases 1, critics' items 1, new defects none
+  run  6: dec20         use_the_time Opus   0.64 USD  77 s, cases 1, critics' items 1, new defects none
+  run  7: dec20         loop         Sonnet 1.74 USD 427 s, cases 3, critics' items 2, new defects L3
+  run  8: dec20         loop         Opus   2.69 USD 428 s, cases 8, critics' items 4, new defects L2 (outside_count, documentation)
+  run  9: dec20         loop         Fable  3.77 USD 459 s, cases 7, critics' items 2, new defects L2, L3, L4, L5, L6
+  run 10: round3_2fixes loop         Opus   2.53 USD 424 s, cases 4, critics' items 0, new defects L7, L8, L9, L10
+  run 11: round3_2fixes loop         Sonnet 2.19 USD 405 s, cases 4, critics' items 0, new defects L8, L11, L12, L13
+  run 12: round3_2fixes loop         Fable  5.57 USD 396 s, cases 7, critics' items 0, new defects L3, L5, L8, L14, L15, L16, L17
+  runs 12 {'Sonnet': 5, 'Opus': 5, 'Fable': 2}; cost 21.4462 USD = 21.45
+  one_call: 4 runs, 65.5 to 132.7 s (mean 86.5), 1 to 2 cases
+  use_the_time: 2 runs, 76.7 to 136.0 s (mean 106.3), 1 to 1 cases
+  loop: 6 runs, 395.5 to 458.6 s (mean 423.0), 3 to 8 cases
+
+2. the cases (42)
+  cases 42: of the 17 26; critics_item 14; outside_count 1; documentation 1
+  exit 1, version by version:
+    20 December: 42
+    after round 3: 27
+    after round 3 + 2 fixes: 21
+    the release, commit 9b21081: 1
+  on the release: exit 0: 40, exit 1: 1, exit 2: 1
+  the 26 cases of the 17 on the release, case 12 of run 12 adapted: 26 exit 0
+  cases that exit 1 on the version their run read: 42 of 42
+
+3. the defects (17)
+  L1  no  born_later      found in run (case): 3 Opus (01), 4 Sonnet (01)
+  L2  yes never_reported  found in run (case): 3 Opus (02), 4 Sonnet (02), 8 Opus (04), 9 Fable (04)
+  L3  yes never_reported  found in run (case): 7 Sonnet (02), 9 Fable (02), 12 Fable (01)
+  L4  yes never_reported  found in run (case): 9 Fable (05)
+  L5  yes never_reported  found in run (case): 9 Fable (06), 12 Fable (12)
+  L6  yes never_reported  found in run (case): 9 Fable (07)
+  L7  yes never_reported  found in run (case): 10 Opus (01)
+  L8  yes never_reported  found in run (case): 10 Opus (02), 11 Sonnet (30), 12 Fable (03)
+  L9  yes never_reported  found in run (case): 10 Opus (03)
+  L10 yes never_reported  found in run (case): 10 Opus (04)
+  L11 yes incomplete_fix  found in run (case): 11 Sonnet (10)
+  L12 yes incomplete_fix  found in run (case): 11 Sonnet (20)
+  L13 yes never_reported  found in run (case): 11 Sonnet (40)
+  L14 yes never_reported  found in run (case): 12 Fable (02)
+  L15 yes never_reported  found in run (case): 12 Fable (04)
+  L16 yes never_reported  found in run (case): 12 Fable (05)
+  L17 no  born_later      found in run (case): 12 Fable (11)
+  distinct defects 17, all with a case: True
+  already in the 20 December code: 15; of those: never_reported 13; incomplete_fix 2
+  born later: 2
+  found by one model only: 13; by more than one: 4 (L1, L2, L3, L8)
+    Sonnet: 7 defects, 3 by it alone
+    Opus: 6 defects, 3 by it alone
+    Fable: 10 defects, 7 by it alone
+  cost per defect: 21.4462 / 17 = 1.26 USD
+
+4. the critics' list
+  items 18: codex_critic 9; both_critics 4; claude_critic 3; author_agent 2
+  found again by the 7 runs on the 20 December code: 5 distinct items (13 hits over the runs, 14 cases)
+    codex_critic: 2 of 9
+    both_critics: 2 of 4
+    claude_critic: 1 of 3
+    author_agent: 0 of 2
+
+5. the same method, a second time (the rejected key package)
+  runs 3, cases 13, cost 5.6190 USD = 5.62
+  distinct defects 9: by more than one model 3 (by all three 1), by one model only 6
+  cases fixed 7, with 5 fixes; cases declared as limits 6 (4 defects)

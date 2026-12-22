@@ -1,0 +1,14 @@
+case	run	number	model	cost_usd	defect	outcome	fix
+R01	1	01	Sonnet	1.0326	P1	declared_limit	-
+R02	1	02	Sonnet	1.0326	P2	fixed	F1
+R03	1	03	Sonnet	1.0326	P3	fixed	F2
+R04	1	04	Sonnet	1.0326	P4	fixed	F3
+R05	2	01	Opus	1.5331	P1	declared_limit	-
+R06	2	02	Opus	1.5331	P5	declared_limit	-
+R07	2	03	Opus	1.5331	P6	declared_limit	-
+R08	2	04	Opus	1.5331	P7	fixed	F4
+R09	3	01	Fable	3.0533	P3	fixed	F2
+R10	3	02	Fable	3.0533	P1	declared_limit	-
+R11	3	03	Fable	3.0533	P8	declared_limit	-
+R12	3	04	Fable	3.0533	P2	fixed	F1
+R13	3	05	Fable	3.0533	P9	fixed	F5

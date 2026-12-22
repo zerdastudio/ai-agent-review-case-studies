@@ -1,0 +1,11 @@
+--- run-12/caso_12_torre_guasta_ricevute_vive.py
++++ run-12/adapted/caso_12_torre_guasta_ricevute_vive.py
+@@ -15,6 +15,8 @@
+ 
+     class Garrison:                                          # collaboratore: non ha niente da dire
+         def report(self): return []
++        def queued(self): return {}
++        def orphans(self): return {}
+     class TorreGuasta:
+         async def report_failure(self, *a, **k): raise RuntimeError("la Torre non risponde")
+     class TorreBuona:

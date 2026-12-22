@@ -2,7 +2,7 @@
 
 *By Daniel Accatino · Zerda Studio*
 
-*Part 3 of 3 in the series ["Reviewing the work of AI agents"](README.md). Part 1: ["What a reviewer agent changed, and what it did not"](part-1-what-a-reviewer-changed.md). Part 2: ["What the reviewer flagged"](part-2-what-the-reviewer-flagged.md).*
+*Part 3 of 4 in the series ["Reviewing the work of AI agents"](README.md). Part 1: ["What a reviewer agent changed, and what it did not"](part-1-what-a-reviewer-changed.md). Part 2: ["What the reviewer flagged"](part-2-what-the-reviewer-flagged.md). Part 4: ["More readings, same rule"](part-4-more-readings-same-rule.md).*
 
 ## 1. Question
 

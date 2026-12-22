@@ -1,18 +1,21 @@
-# Reviewing the work of AI agents: three case studies from one multi-agent project
+# Reviewing the work of AI agents: four case studies from one multi-agent project
 
 *By Daniel Accatino · Zerda Studio*
 
-One developer builds a multi-agent project with AI coding agents. The project is private: its code and its record
-are not published, and the counts here can be redone from the public tables. Since mid-October 2026 a reviewer agent
-stands between the author agent and delivery. These three case studies count what that review does, each on the
-project's own record: release notes, letters between the agents, critiques.
+One developer builds a multi-agent project with AI coding agents. The project is private: its record is not
+published, and the counts here can be redone from the public tables. One part of it, the reasoning engine of part 4,
+has been published since. Since mid-October 2026 a reviewer agent stands between the author agent and delivery. These
+four case studies count what that review does, on the project's own record (release notes, letters between the
+agents, critiques) and, in part 4, on its code.
 
 ## In short
 
 - **What the record shows.** After the reviewer came in, a fix to the production system went through more recorded
   correction rounds before delivery (part 1). Of the defects whose outcome both readers agree on, almost nine in ten
   were then fixed and closed in the letters (part 2). Two readers of different model families agree on what an author
-  did with a critic's finding, and not on what kind of finding it is (part 3).
+  did with a critic's finding, and not on what kind of finding it is (part 3). After three rounds of critique, twelve
+  short AI reviews, each held to a case that fails, still found 17 defects; all 42 cases they wrote exited 1 on the
+  code their run read, and one showed a wrong docstring, not a code defect (part 4).
 - **What it does not show.** Fewer defects after delivery: part 1 could not tell the two periods apart. That a fixed
   defect was fixed well: "fixed" is what the letters say. That one model family reviews better than another.
 
@@ -75,38 +78,58 @@ model family.
 **Its limit:** the family cannot be separated from the asset, the task and the date. The 0.50 is 0.49 once one wrong
 pair is corrected (limit 8 of the case).
 
+## Part 4. [More readings, same rule](part-4-more-readings-same-rule.md)
+
+*Twelve short AI reviews of one step of a public reasoning engine, after three rounds of critique.*
+
+Twelve runs by three Claude models, at most ten minutes each and 21.45 dollars in all, wrote 42 failing cases, each
+exiting 1 on the code its run read (one showed a wrong docstring, not a code defect), and found 17 defects not yet
+fixed. 15 were already in the code the two critics had read, and the
+critics had never reported 13 of those. 13 of the 17 were found by one model only. All 17 are fixed in the public
+release; the 26 cases that prove them are published, and each exits 0 on it (one with a two-line adaptation).
+
+**Its limit:** ten minutes per run against the critics' hours, no replicas, and the runs started from the critics'
+request and design, where earlier findings are written. The runs do not rank the models.
+
 ## How the parts connect
 
 Part 1 asks what changes in the record when a reviewer comes in. Part 2 reads the reviewer's letters of the same
 weeks: were the reviewer's defects real, and were they fixed? Part 2's limit is the single vendor, and part 3 looks at
-critics of other families.
+critics of other families. Part 4 asks what is still missed: after the critics, what do more short readings find
+when each is held to the reviewer's own rule, no finding without a case that fails?
 
 An earlier, shorter count looked at the reviewer's letters rather than at the defects in them (476 verdicts, 66 that
 sent the work back). It stays where it is, as the way into the profile; part 2 says how the two counts differ.
 
 ## Limits
 
-Each part lists its own. These hold for all three:
+Each part lists its own. These hold for all four, except where a line says otherwise:
 
 - **No person checked a sample of the readings.** Every reader is an AI model, and so is the judge that merged the two
   readings of part 1.
 - **The recounter is not independent.** It is the project's reviewer agent. In part 2 it recounted the defects of its
-  own letters, in part 1 it is the reviewer on the "after" side, and in part 3 it wrote 4 of the 33 critiques. As
-  recounter it worked from tables; in part 1 it also checked the merge and corrected some classes, as that part says.
+  own letters, in part 1 it is the reviewer on the "after" side, in part 3 it wrote 4 of the 33 critiques, and in
+  part 4 it is the Claude critic whose missed defects the runs count. As recounter it worked from tables; in part 1 it
+  also checked the merge and corrected some classes, as that part says.
 - **The intervals are rough.** The 95% intervals were added after v1.0, by resampling notes, letters and critiques.
   The groups are small (14 and 20 fixes in part 1, 12 critiques in part 3), and the intervals are not corrected for
   the number of tests. Run again with two other seeds, no limit moved by more than 0.10, and no percentage by more
-  than one point. In part 1 one interval and its test do not say the same thing; both are reported there.
+  than one point. In part 1 one interval and its test do not say the same thing; both are reported there. Part 4 has
+  no intervals.
 - **The sources stay private.** The letters, chats and critiques behind the counts are not published. A reader can
-  recount every table, and cannot check how an item was classified in the first place.
+  recount every table, and cannot check how an item was classified in the first place. In part 4 the released code and
+  the 26 cases of the 17 defects are public; the versions the runs read, the other cases and the critics' list are
+  not.
 
 ## What the series does not claim
 
 - No "first" and no "only".
-- Nothing on sales or on cost.
+- Nothing on sales. Part 4 reports what the runs it describes cost, as recorded per call at that day's prices; it is
+  not a cost comparison, and not a claim that the method is cheap.
 - Not "fewer defects in production": part 1 could not conclude that.
 - Not "faster", and not "formations of agents are better".
-- Not a contest between models. The comparison in part 1 holds for one extraction task on one body of material.
+- Not a contest between models. The comparison in part 1 holds for one extraction task on one body of material, and
+  part 4 does not rank the three models it ran.
 
 ## Recounting the numbers
 
@@ -117,14 +140,19 @@ and take a few seconds each.
 python3 data/part-1/recount.py    # expected output: data/part-1/recount_output.txt
 python3 data/part-2/recount.py    # expected output: data/part-2/recount_output.txt
 python3 data/part-3/recount.py    # expected output: data/part-3/recount_output.txt
+python3 data/part-4/recount.py    # expected output: data/part-4/recount_output.txt
 ```
+
+Part 4 also publishes the 26 failing cases of its 17 defects, with a script that runs them on a clone of the public
+release ([cases/part-4](cases/part-4/)).
 
 ## Data
 
-Each part publishes tables ([part 1](data/part-1/), [part 2](data/part-2/), [part 3](data/part-3/)), with no
-file names and no quotes, and a script that recounts from them the numbers of
+Each part publishes tables ([part 1](data/part-1/), [part 2](data/part-2/), [part 3](data/part-3/),
+[part 4](data/part-4/)), with no file names and no quotes, and a script that recounts from them the numbers of
 its headline: the rounds and the model comparison for part 1, the defects and their outcomes for part 2, the
-agreement between the two readers for part 3. Each part says what its tables cannot recount.
+agreement between the two readers for part 3, the runs, cases and defects for part 4. Each part says what its tables
+cannot recount.
 
 ## Words used
 
@@ -139,6 +167,10 @@ agreement between the two readers for part 3. Each part says what its tables can
   item as two readers recorded it.
 - **merged record**: in part 1, the two readers' items put together by a third agent, each one checked by its quote.
 - **recounter**: the agent that recounts the numbers with a second program.
+- **critic** (parts 3 and 4): an agent that reads a design or code and writes what is wrong with it.
+- **run** (part 4): one reading of the code led by one model, sometimes with subagents, at most ten minutes, that
+  leaves its failing cases.
+- **failing case**: a script that runs the real code and exits 1 while the defect is there, 0 once it is fixed.
 - **kind**: the type of work of a delivery (fix, build, change and others).
 - **formation, squad**: a group of agents with fixed roles; a squad is one named formation.
 - **fingerprint**: the SHA-256 of a file, used to say exactly which version a text is about.
@@ -148,10 +180,12 @@ agreement between the two readers for part 3. Each part says what its tables can
 
 - **v1.0**: the three parts, their tables and their scripts.
 - **v1.1**: 95% intervals added to the three scripts and to the texts. No number of v1.0 changed.
+- **v1.2**: part 4, with its tables, its script and its 26 cases. No number of v1.1 changed.
 
 ## License
 
 The texts, the tables and the expected outputs are © 2026 Daniel Accatino, under
 [Creative Commons Attribution 4.0 International](LICENSE) (CC BY 4.0): they can be copied and adapted, with credit.
-The three `recount.py` scripts are under the [MIT license](LICENSE-CODE). [`CITATION.cff`](CITATION.cff) says how to
+The four `recount.py` scripts, and the cases of part 4 with the script that runs them, are under the
+[MIT license](LICENSE-CODE). [`CITATION.cff`](CITATION.cff) says how to
 cite the series.

@@ -2,7 +2,7 @@
 
 *By Daniel Accatino · Zerda Studio*
 
-*Part 1 of 3 in the series ["Reviewing the work of AI agents"](README.md). Part 2: ["What the reviewer flagged"](part-2-what-the-reviewer-flagged.md). Part 3: ["Cross-Family Critiques on Technical Assets"](part-3-cross-family-critiques.md).*
+*Part 1 of 4 in the series ["Reviewing the work of AI agents"](README.md). Part 2: ["What the reviewer flagged"](part-2-what-the-reviewer-flagged.md). Part 3: ["Cross-Family Critiques on Technical Assets"](part-3-cross-family-critiques.md). Part 4: ["More readings, same rule"](part-4-more-readings-same-rule.md).*
 
 On fixes to the production system, the 14 delivered after a reviewer agent was placed before delivery went through 17
 recorded correction rounds (12 of the 14 had at least one); the 20 delivered before that have a record (of 22) went
