@@ -5,10 +5,11 @@
 *Part 5 of 5 in the series ["Reviewing the work of AI agents"](README.md). Part 1: ["What a reviewer agent changed, and what it did not"](part-1-what-a-reviewer-changed.md). Part 2: ["What the reviewer flagged"](part-2-what-the-reviewer-flagged.md). Part 3: ["Cross-Family Critiques on Technical Assets"](part-3-cross-family-critiques.md). Part 4: ["More readings, same rule"](part-4-more-readings-same-rule.md).*
 
 Eighteen short AI reviews went over one library just before its release, each finding bound to a case that fails. They
-left 203 confirmed cases of 37 distinct defects; 24 are cured in the release and 13 are still open in it. The same
-runs were meant to measure a way to spend less. It never came into play, and yet the rule written in advance returned
-a verdict against it for one of the two models. Tried on runs made the same way, that rule says "does not hold" for 31
-of the 40 possible splits (20 for each model): a fact of the twelve runs on the 5.6 models, not an error rate.
+left 203 confirmed cases of 37 distinct defects; 24 are cured in the release, the other 13 in the version after it.
+The same runs were meant to measure a way to spend less. It never came into play, and yet the rule written in advance
+returned a verdict against it for one of the two models. Tried on runs made the same way, that rule says "does not
+hold" for 31 of the 40 possible splits (20 for each model): a fact of the twelve runs on the 5.6 models, not an error
+rate.
 
 ## The question
 
@@ -140,8 +141,12 @@ other two (D09 and D16) end there with an error or a timeout, so they say nothin
 
 ### The 13 left open
 
-Of the 37 defects, 13 are still open in version 2.1.1 and are set for 2.1.2. Their 22 cases exit 1 on the release. One
-more fault, which came with the cures, is open too: it is described in the next section.
+Of the 37 defects, 13 are still open in version 2.1.1. Their 22 cases exit 1 on the release. One more fault, which came
+with the cures, is open in it too: it is described in the next section.
+
+**Version 2.1.2, published after this part first came out, cures them.** On it the 22 cases exit 0; of all the 205,
+the only two that still exit 1 are the ones the reviewer agent had rejected. It closes the further fault too, with a
+test of its own in the library. The rest of this part, tables included, describes 2.1.1.
 
 For anyone who relies on the spending cap, three of the 13 come first, because the real spending can pass the cap
 without a warning: D22, which can count a cost too low, and two that let a mistake in the configuration through: a
@@ -200,9 +205,9 @@ It was not the only fault the cures carried. The same critique found a second tr
 request that could end without calling any model, where the code before the cures would have called one. The cures'
 author agent closed one path to it, and the second round found another. After that the same agent ran 20,000 random
 requests on the code before and after the cures: the fault showed in 426 of them with the cures of the first round, in
-67 with those of the second, in none with those of the third. One narrow path is known and still open: two models are
-skipped after the wait for their keys while other requests spend, the cap then stops the first, and the second is not
-tried even if it fits. The 20,000 requests could not show it, because nothing else spends in them.
+67 with those of the second, in none with those of the third. One narrow path is known and still open in 2.1.1: two
+models are skipped after the wait for their keys while other requests spend, the cap then stops the first, and the
+second is not tried even if it fits. The 20,000 requests could not show it, because nothing else spends in them.
 
 ### Three rounds were not enough either
 
@@ -256,7 +261,7 @@ those of Opus 5.6. One library, one task and one effort setting do not say which
 ## Check it yourself
 
 - The library: [zerdastudio/llm-router](https://github.com/zerdastudio/llm-router), version 2.1.1 at commit
-  `a2208eeee561`, and version 2.1.0 at commit `31cc8a1`.
+  `a2208eeee561`, version 2.1.0 at commit `31cc8a1`, and version 2.1.2, which cures the 13, at commit `48d86f557002`.
 - All 205 cases, the two rejected ones included, as the models wrote them, with a script that runs them on a clone and
   compares each exit with the table: [cases/part-5](cases/part-5/).
 - The free model: a script that gives the lines of its table on a clone, for requests in a row and together, and a

@@ -17,6 +17,9 @@ folder, runs every case next to it and compares each exit with the table. On the
 defects are cured there, and 24 exit 1: the 22 of the 13 defects left open, and the two that were not confirmed. It
 exits 0 when every exit is the expected one. On our machine, with Python 3.12 and 3.14, it takes less than a minute.
 
+On version 2.1.2 (check out `48d86f557002`) it says `not as expected: 22` and exits 1: they are the 22 cases of the 13
+defects, which exit 0 there because 2.1.2 cures them.
+
 For the public 2.1.0, check out `31cc8a1` and add `v2.1.0` to the command. There 181 cases exit 1, 3 exit 0, and 21
 give no verdict (20 end with a traceback, one runs out of time): they use what 2.1.1 added, or wait for something
 2.1.0 never does.
@@ -56,6 +59,7 @@ find src/llm_router -name '*.py' | LC_ALL=C sort | xargs sha256sum | sha256sum
 | the code the runs read (not public) | `a4c0fd206574656bd7b430a984ea60775acb77738283c0faaac063a6a4fd988f` |
 | 2.1.0, commit `31cc8a1` | `02f2aafeaad3732a0d6d4f4344cecd082c7e9e25a2c0690130ce41245d5da3d6` |
 | the release, 2.1.1 | `f6213f123ed2395e80523928c6698f83e3e6bc7dc1ecee63edce8f591ffb4cbf` |
+| 2.1.2, commit `48d86f557002` | `e0ed490631c1faa2f1cc68c4276efb66f3781f96a4b375b1357ee11e789ee3c8` |
 
 `SHA256SUMS` lists the files of this folder (`sha256sum -c SHA256SUMS`). The fingerprint of what each run left, its
 cases and its list of findings in one diff, is in [`runs.tsv`](../../data/part-5/runs.tsv).

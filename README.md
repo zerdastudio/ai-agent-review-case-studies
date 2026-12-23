@@ -16,8 +16,9 @@ notes, letters between the agents, critiques) and, in parts 4 and 5, on its code
   did with a critic's finding, and not on what kind of finding it is (part 3). After three rounds of critique, twelve
   short AI reviews, each held to a case that fails, still found 17 defects; all 42 cases they wrote exited 1 on the
   code their run read, and one showed a wrong docstring, not a code defect (part 4). Eighteen more, on a library whose
-  latest fixes had passed four rounds, left 37 defects, 13 of them still open in its release; the rule written in
-  advance to judge a way of spending less also finds a difference between runs made the same way (part 5).
+  latest fixes had passed four rounds, left 37 defects, 13 of them still open in its release and cured in the next
+  version; the rule written in advance to judge a way of spending less also finds a difference between runs made the
+  same way (part 5).
 - **What it does not show.** Fewer defects after delivery: part 1 could not tell the two periods apart. That a fixed
   defect was fixed well: "fixed" is what the letters say. That one model family, or one version of a model,
   reviews better than another.
@@ -209,6 +210,8 @@ defects for part 4, the same and the verdicts of the rule for part 5. Each part 
 - **v1.1**: 95% intervals added to the three scripts and to the texts. No number of v1.0 changed.
 - **v1.2**: part 4, with its tables, its script and its 26 cases. No number of v1.1 changed.
 - **v1.3**: part 5, with its tables, its script and its 205 cases. No number of v1.2 changed.
+- **v1.4**: part 5 says that version 2.1.2 of the library cures the 13 defects it had left open, and how to check it. No
+  number of v1.3 changed.
 
 ## License
 
