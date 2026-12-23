@@ -1,0 +1,38 @@
+defect	in_release	what
+D01	cured	a model left without a free key takes a place in max_chain
+D02	cured	a role whose models have no key yet is not validated: a wrong cap goes unseen until the key is set
+D03	cured	a token count written as a decimal string ("12.0") is priced at zero
+D04	cured	role_spent gives the spending of a window that has ended
+D05	cured	a retry-after header written as a date is ignored
+D06	cured	an error text with half a surrogate pair loses its row in the ledger
+D07	cured	an Anthropic text cut by the context window is returned as a full answer
+D08	cured	a reply stopped by the content filter is not treated as a refusal
+D09	cured	a model whose cooldown ends during the request is never tried
+D10	cured	reasoning tokens reported outside completion_tokens are not charged
+D11	cured	a clock given to the loader reaches only the Router, not budgets, breaker and limits
+D12	cured	a null count in a Usage raises out of complete(), after the call was paid
+D13	cured	a usage block with numbers but no token count is priced at zero with no warning
+D14	cured	a transport that returns the same Response twice gets the missing-usage warning once
+D15	cured	a cancellation raised inside a transport ends the whole request
+D16	cured	the breaker is not read again after the wait for a key
+D17	cured	the wait for a key never ends on an injected clock, over a rounding remainder
+D18	cured	the base_url of an Anthropic provider is dropped: the gateway's key goes to the default address
+D19	cured	a limit of 0 on a key means no limit
+D20	open	a system message made of text blocks reaches Anthropic as Python source
+D21	cured	a model declared free with prices written next to it is charged
+D22	open	cache writes reported by an OpenAI-compatible endpoint are priced as plain input
+D23	open	a late failure of a call sent before the breaker opened restarts the cooldown
+D24	cured	a free model is refused when the cap is full
+D25	cured	a cost given to add() after a window ended goes into the ended window
+D26	cured	a negative max_output_tokens makes the worst case small enough to pass the cap
+D27	open	the error of a budget with a window says it resets never
+D28	open	the printed ledger table merges two long names
+D29	open	when the one model in service has no free key, the models the breaker is skipping are not tried, and nobody is called
+D30	open	prices 0 and 0 without free give no warning
+D31	open	a call that fits its reservation exactly is recorded as past it, by a float remainder
+D32	open	a misspelt setting of the router, of a provider or of a model is dropped without a word
+D33	cured	a reply whose generation ended with an error, in a 200, is taken as an answer
+D34	open	a torn last line of the ledger swallows the next row
+D35	open	an empty answer whose retry cannot be made gives the breaker no verdict
+D36	open	a retry-after of NaN leaves the key with no cooldown
+D37	open	a grade chain written as a string is read letter by letter

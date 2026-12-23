@@ -1,0 +1,21 @@
+code	requests	prices	sent	spent_usd
+v2.1.0	in_a_row	0 and 0	3	0.15
+v2.1.0	in_a_row	1 and 10	2	0.10
+v2.1.0	together	0 and 0	100	5.00
+v2.1.0	together	1 and 10	5	0.25
+before_the_cures	in_a_row	0 and 0	3	0.15
+before_the_cures	in_a_row	1 and 10	2	0.10
+before_the_cures	together	0 and 0	100	5.00
+before_the_cures	together	1 and 10	5	0.25
+cures_first_round	in_a_row	0 and 0	100	5.00
+cures_first_round	in_a_row	1 and 10	100	5.00
+cures_first_round	together	0 and 0	100	5.00
+cures_first_round	together	1 and 10	100	5.00
+release	in_a_row	0 and 0	3	0.15
+release	in_a_row	1 and 10	2	0.10
+release	together	0 and 0	100	5.00
+release	together	1 and 10	5	0.25
+release_with_the_hole_back	in_a_row	0 and 0	100	5.00
+release_with_the_hole_back	in_a_row	1 and 10	100	5.00
+release_with_the_hole_back	together	0 and 0	100	5.00
+release_with_the_hole_back	together	1 and 10	100	5.00

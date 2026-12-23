@@ -1,15 +1,16 @@
 cff-version: 1.2.0
 message: "To cite these case studies, their tables or their scripts, please use the data below."
-title: "Reviewing the work of AI agents: four case studies from one multi-agent project"
+title: "Reviewing the work of AI agents: five case studies from one multi-agent project"
 type: dataset
 authors:
   - family-names: Accatino
     given-names: Daniel
     affiliation: Zerda Studio
-abstract: "Four case studies that count what review does to the work of AI coding agents, on the record of one multi-agent project (release notes, letters between the agents, critiques) and, in the fourth, on unpublished versions of code it later released. Each part publishes its tables and a script that recounts its numbers."
+abstract: "Five case studies that count what review does to the work of AI coding agents, on the record of one multi-agent project (release notes, letters between the agents, critiques) and, in the fourth and the fifth, on unpublished versions of code it later released. Each part publishes its tables and a script that recounts its numbers."
 repository-code: "https://github.com/zerdastudio/ai-agent-review-case-studies"
 url: "https://github.com/zerdastudio/ai-agent-review-case-studies"
 license:
   - CC-BY-4.0
   - MIT
-date-released: 2026-12-22
+version: "1.3"
+date-released: 2026-12-23

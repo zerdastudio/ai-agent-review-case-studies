@@ -1,0 +1,10 @@
+--- a/src/llm_router/router.py
++++ b/src/llm_router/router.py
+@@ -337,7 +337,6 @@
+                         over = cost - reservation.amount if cost > reservation.amount else None
+                         if spec.free and cost > 0:
+                             if key not in self._billed:
+-                                self._billed.add(key)
+                                 log.warning("%s is declared free, but its provider reported a cost of $%.6f: "
+                                             "it is charged, and from now on the cap limits this model like any other",
+                                             key, cost)

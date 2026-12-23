@@ -1,0 +1,119 @@
+1. the runs (18)
+  run  1: Sonnet 5.6 plain 1  401.5 s  calls 3  0.9471 USD  cases 11  confirmed defects 11
+  run  2: Sonnet 5.6 lever 1  435.3 s  calls 2  1.2182 USD  cases 10  confirmed defects 10
+  run  3: Sonnet 5.5 plain 1  560.4 s  calls 1  0.5227 USD  cases  2  confirmed defects  1
+  run  4: Opus 5.6 plain 1  384.3 s  calls 2  1.9859 USD  cases 20  confirmed defects 20
+  run  5: Opus 5.6 lever 1  428.1 s  calls 3  2.2943 USD  cases 17  confirmed defects 17
+  run  6: Opus 5.5 plain 1  515.5 s  calls 4  2.5661 USD  cases  4  confirmed defects  4
+  run  7: Sonnet 5.6 plain 2  383.0 s  calls 4  1.1662 USD  cases 13  confirmed defects 13
+  run  8: Sonnet 5.6 lever 2  360.7 s  calls 4  1.1258 USD  cases 14  confirmed defects 13
+  run  9: Sonnet 5.5 plain 2  365.2 s  calls 2  0.9377 USD  cases  1  confirmed defects  1
+  run 10: Opus 5.6 plain 2  388.3 s  calls 1  2.0251 USD  cases 23  confirmed defects 23
+  run 11: Opus 5.6 lever 2  372.8 s  calls 1  1.9738 USD  cases 23  confirmed defects 23
+  run 12: Opus 5.5 plain 2  401.2 s  calls 4  2.1023 USD  cases  4  confirmed defects  4
+  run 13: Sonnet 5.6 plain 3  367.0 s  calls 4  1.1206 USD  cases 11  confirmed defects 11
+  run 14: Sonnet 5.6 lever 3  392.4 s  calls 5  1.2404 USD  cases 12  confirmed defects 12
+  run 15: Sonnet 5.5 plain 3  487.7 s  calls 2  0.9092 USD  cases  1  confirmed defects  1
+  run 16: Opus 5.6 plain 3  376.7 s  calls 3  1.8822 USD  cases 14  confirmed defects 14
+  run 17: Opus 5.6 lever 3  444.7 s  calls 4  2.3048 USD  cases 21  confirmed defects 21
+  run 18: Opus 5.5 plain 3  434.5 s  calls 4  2.3597 USD  cases  4  confirmed defects  4
+  cost of the 18 runs 28.6821 USD = 28.68; 360.7 to 560.4 s; runs with a subagent: 2, 7, 16
+
+2. the cases (205)
+  confirmed 203, not confirmed 2
+  on the code the runs read: 1: 205
+  on v2.1.0: 0: 3, 1: 181, error: 20, timeout: 1
+  on the release: 0: 181, 1: 24
+  on the release, cases of the defects cured: exit 0: 181
+  on the release, cases of the defects open: exit 1: 22
+
+3. the defects (37): cured 24, open 13
+  D01 cured in 13 of 18 runs: a model left without a free key takes a place in max_chain
+  D02 cured in 13 of 18 runs: a role whose models have no key yet is not validated: a wrong cap goes unseen until the key is set
+  D03 cured in 12 of 18 runs: a token count written as a decimal string ("12.0") is priced at zero
+  D04 cured in 11 of 18 runs: role_spent gives the spending of a window that has ended
+  D05 cured in 11 of 18 runs: a retry-after header written as a date is ignored
+  D06 cured in 11 of 18 runs: an error text with half a surrogate pair loses its row in the ledger
+  D07 cured in 11 of 18 runs: an Anthropic text cut by the context window is returned as a full answer
+  D08 cured in 10 of 18 runs: a reply stopped by the content filter is not treated as a refusal
+  D09 cured in  9 of 18 runs: a model whose cooldown ends during the request is never tried
+  D10 cured in  9 of 18 runs: reasoning tokens reported outside completion_tokens are not charged
+  D11 cured in  9 of 18 runs: a clock given to the loader reaches only the Router, not budgets, breaker and limits
+  D12 cured in  7 of 18 runs: a null count in a Usage raises out of complete(), after the call was paid
+  D13 cured in  6 of 18 runs: a usage block with numbers but no token count is priced at zero with no warning
+  D14 cured in  6 of 18 runs: a transport that returns the same Response twice gets the missing-usage warning once
+  D15 cured in  6 of 18 runs: a cancellation raised inside a transport ends the whole request
+  D16 cured in  6 of 18 runs: the breaker is not read again after the wait for a key
+  D17 cured in  6 of 18 runs: the wait for a key never ends on an injected clock, over a rounding remainder
+  D18 cured in  6 of 18 runs: the base_url of an Anthropic provider is dropped: the gateway's key goes to the default address
+  D19 cured in  6 of 18 runs: a limit of 0 on a key means no limit
+  D20 open  in  4 of 18 runs: a system message made of text blocks reaches Anthropic as Python source
+  D21 cured in  4 of 18 runs: a model declared free with prices written next to it is charged
+  D22 open  in  3 of 18 runs: cache writes reported by an OpenAI-compatible endpoint are priced as plain input
+  D23 open  in  3 of 18 runs: a late failure of a call sent before the breaker opened restarts the cooldown
+  D24 cured in  3 of 18 runs: a free model is refused when the cap is full
+  D25 cured in  3 of 18 runs: a cost given to add() after a window ended goes into the ended window
+  D26 cured in  2 of 18 runs: a negative max_output_tokens makes the worst case small enough to pass the cap
+  D27 open  in  2 of 18 runs: the error of a budget with a window says it resets never
+  D28 open  in  2 of 18 runs: the printed ledger table merges two long names
+  D29 open  in  1 of 18 runs: when the one model in service has no free key, the models the breaker is skipping are not tried, and nobody is called
+  D30 open  in  1 of 18 runs: prices 0 and 0 without free give no warning
+  D31 open  in  1 of 18 runs: a call that fits its reservation exactly is recorded as past it, by a float remainder
+  D32 open  in  1 of 18 runs: a misspelt setting of the router, of a provider or of a model is dropped without a word
+  D33 cured in  1 of 18 runs: a reply whose generation ended with an error, in a 200, is taken as an answer
+  D34 open  in  1 of 18 runs: a torn last line of the ledger swallows the next row
+  D35 open  in  1 of 18 runs: an empty answer whose retry cannot be made gives the breaker no verdict
+  D36 open  in  1 of 18 runs: a retry-after of NaN leaves the key with no cooldown
+  D37 open  in  1 of 18 runs: a grade chain written as a string is read letter by letter
+  found by one run alone: 9; most runs that found the same defect: 13 of 18
+  with at least one case that exits 1 on v2.1.0: 35; without: D09, D16
+
+4. the lever, by the rule written before the runs
+  Sonnet 5.6: does not hold
+    the lever fired in 0 of 3 runs
+    mean cost: plain 1.0780, lever 1.1948 = 110.8% (at most 80% asked: no)
+    defects per run: plain [11, 13, 11] mean 11.67, lever [10, 13, 12] mean 11.67
+    found by two or more plain runs: 10; of those, by no lever run: D10
+    found by one plain run and no lever run (not counted by the rule): D12, D13, D34, D35
+  Opus 5.6: changes nothing
+    the lever fired in 0 of 3 runs
+    mean cost: plain 1.9644, lever 2.1910 = 111.5% (at most 80% asked: no)
+    defects per run: plain [20, 23, 14] mean 19.00, lever [17, 23, 21] mean 20.33
+    found by two or more plain runs: 18; of those, by no lever run: none
+    found by one plain run and no lever run (not counted by the rule): D27, D29, D30
+
+5. the rule on runs that do not differ (thought of after the runs)
+  the lever never fired, so the six runs of a model are six runs of one loop; every way to call three of them
+  plain and three lever, and the verdict the rule gives:
+    Sonnet 5.6: does not hold 15 of 20, changes nothing 5 of 20
+    Opus 5.6: does not hold 16 of 20, changes nothing 4 of 20
+
+6. two versions of a model, plain form only: facts of these runs, no ranking
+  Sonnet 5.6: cost 0.9471, 1.1662, 1.1206 (mean 1.0780); defects 11, 13, 11; distinct 18
+  Sonnet 5.5: cost 0.5227, 0.9377, 0.9092 (mean 0.7899); defects 1, 1, 1; distinct 2
+    by both 0, by 5.6 alone 18, by 5.5 alone 2
+  Opus 5.6: cost 1.9859, 2.0251, 1.8822 (mean 1.9644); defects 20, 23, 14; distinct 28
+  Opus 5.5: cost 2.5661, 2.1023, 2.3597 (mean 2.3427); defects 4, 4, 4; distinct 7
+    by both 7, by 5.6 alone 21, by 5.5 alone 0
+
+7. the model declared free that is billed ($0.05 a call, cap $0.10, 100 requests)
+  v2.1.0                       in_a_row  prices 0 and 0  : sent   3, spent $0.15
+  v2.1.0                       in_a_row  prices 1 and 10 : sent   2, spent $0.10
+  v2.1.0                       together  prices 0 and 0  : sent 100, spent $5.00
+  v2.1.0                       together  prices 1 and 10 : sent   5, spent $0.25
+  before_the_cures             in_a_row  prices 0 and 0  : sent   3, spent $0.15
+  before_the_cures             in_a_row  prices 1 and 10 : sent   2, spent $0.10
+  before_the_cures             together  prices 0 and 0  : sent 100, spent $5.00
+  before_the_cures             together  prices 1 and 10 : sent   5, spent $0.25
+  cures_first_round            in_a_row  prices 0 and 0  : sent 100, spent $5.00
+  cures_first_round            in_a_row  prices 1 and 10 : sent 100, spent $5.00
+  cures_first_round            together  prices 0 and 0  : sent 100, spent $5.00
+  cures_first_round            together  prices 1 and 10 : sent 100, spent $5.00
+  release                      in_a_row  prices 0 and 0  : sent   3, spent $0.15
+  release                      in_a_row  prices 1 and 10 : sent   2, spent $0.10
+  release                      together  prices 0 and 0  : sent 100, spent $5.00
+  release                      together  prices 1 and 10 : sent   5, spent $0.25
+  release_with_the_hole_back   in_a_row  prices 0 and 0  : sent 100, spent $5.00
+  release_with_the_hole_back   in_a_row  prices 1 and 10 : sent 100, spent $5.00
+  release_with_the_hole_back   together  prices 0 and 0  : sent 100, spent $5.00
+  release_with_the_hole_back   together  prices 1 and 10 : sent 100, spent $5.00
