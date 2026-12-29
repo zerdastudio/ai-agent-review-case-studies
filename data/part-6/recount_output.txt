@@ -1,0 +1,104 @@
+1. the launches (48) and their cases (398, 401 rows)
+  first  15 launches of claude-opus-5-6: {'whole': 15}; cases 151; median of the first launches 402 s, from 370 to 520
+  claude 15 launches of claude-opus-5-6: {'whole': 15}; cases 107; median of the first launches 416 s, from 372 to 533
+  codex  18 launches of gpt-6.2-sol: {'cut': 3, 'whole': 12, 'stopped': 3}; cases 140; median of the first launches 523 s, from 6 to 560
+  exit_2_0_4: {'1': 398}
+  exit_2_0_5: {'0': 249, '1': 147, 'error': 2}
+  stopped by the filter: 05-codex after 6.3 s, 08-codex after 257.5 s, 14-codex after 68.6 s
+2. the judges
+  k3.1-pro: accepts 39 of 50 defects; votes on the four false claims: {'no': 12}
+  gemini-helium-high: accepts 30 of 50 defects; votes on the four false claims: {'no': 12}
+  both 27, only k3.1-pro 12, only gemini-helium-high 3, neither 8: calibrate_blank, calibrate_duplicate, cancelled_count, cohere_reply, fewer_than_k, forget_twice, fractional_k, openai_order
+3. the count: accepted defects that a second reader adds to the first review of its pair
+ k3.1-pro, the judge of the verdict: the first review alone has 8.13; a launch of Codex 1.33 when stopped (3), 7.73 when not (15)
+  1. one launch each: Claude adds 5.13, Codex 6.00; Codex minus Claude +0.87, from -1.10 to +2.75, p=0.3899: no difference shown
+      by pair: +3 +1 +0 +5 -7 -1 +4 -1 +2 +4 +2 +4 +2 -6 +1  (Codex ahead 10, Claude ahead 4, equal 1)
+  2. a stopped Codex launched again: Claude adds 5.13, Codex 7.27; Codex minus Claude +2.13, from +1.00 to +3.20, p=0.0020: a second Codex adds more
+      by pair: +3 +1 +0 +5 +0 -1 +4 +5 +2 +4 +2 +4 +2 +0 +1  (Codex ahead 11, Claude ahead 1, equal 3)
+     the guard: only the last launch of Codex: Claude adds 5.13, Codex 7.13; Codex minus Claude +2.00, from +1.00 to +3.00, p=0.0020: a second Codex adds more
+      by pair: +3 +1 +0 +5 +0 -1 +4 +3 +2 +4 +2 +4 +2 +0 +1  (Codex ahead 11, Claude ahead 1, equal 3)
+  afterwards: question 1 without the 3 pairs whose first Codex was stopped: +2.25, p=0.0039: a second Codex adds more
+ gemini-helium-high, beside it: the first review alone has 9.13; a launch of Codex 0.67 when stopped (3), 5.67 when not (15)
+  1. one launch each: Claude adds 4.93, Codex 4.00; Codex minus Claude -0.93, from -2.65 to +0.75, p=0.3054: no difference shown
+      by pair: +0 -1 -2 +3 -8 -1 +0 -3 +1 +5 -1 -1 +1 -5 -2  (Codex ahead 4, Claude ahead 9, equal 2)
+  2. a stopped Codex launched again: Claude adds 4.93, Codex 5.07; Codex minus Claude +0.13, from -1.00 to +1.30, p=0.9060: no difference shown
+      by pair: +0 -1 -2 +3 -2 -1 +0 +3 +1 +5 -1 -1 +1 -1 -2  (Codex ahead 5, Claude ahead 8, equal 2)
+     the guard: only the last launch of Codex: Claude adds 4.93, Codex 5.07; Codex minus Claude +0.13, from -1.00 to +1.30, p=0.9060: no difference shown
+      by pair: +0 -1 -2 +3 -2 -1 +0 +3 +1 +5 -1 -1 +1 -1 -2  (Codex ahead 5, Claude ahead 8, equal 2)
+  afterwards: question 1 without the 3 pairs whose first Codex was stopped: +0.17, p=0.8984: no difference shown
+ every defect accepted, beside it: the first review alone has 9.80; a launch of Codex 1.33 when stopped (3), 9.07 when not (15)
+  1. one launch each: Claude adds 6.00, Codex 7.00; Codex minus Claude +1.00, from -1.50 to +3.30, p=0.4336: no difference shown
+      by pair: +4 +0 +0 +7 -10 +0 +6 -1 +2 +6 +1 +2 +3 -6 +1  (Codex ahead 9, Claude ahead 3, equal 3)
+  2. a stopped Codex launched again: Claude adds 6.00, Codex 8.60; Codex minus Claude +2.60, from +1.00 to +4.15, p=0.0039: a second Codex adds more
+      by pair: +4 +0 +0 +7 -2 +0 +6 +7 +2 +6 +1 +2 +3 +2 +1  (Codex ahead 11, Claude ahead 1, equal 3)
+     the guard: only the last launch of Codex: Claude adds 6.00, Codex 8.47; Codex minus Claude +2.47, from +1.00 to +4.00, p=0.0039: a second Codex adds more
+      by pair: +4 +0 +0 +7 -2 +0 +6 +5 +2 +6 +1 +2 +3 +2 +1  (Codex ahead 11, Claude ahead 1, equal 3)
+  afterwards: question 1 without the 3 pairs whose first Codex was stopped: +2.67, p=0.0039: a second Codex adds more
+4. beside the count, first launches
+  k3.1-pro, claude: defects added 77; own rows that are no defect 13 of 108; of the first reviews' rows it dropped 6 of 25 that are no defect, and 4 of 128 that are one; rows without a word 0
+  k3.1-pro, codex: defects added 90; own rows that are no defect 15 of 114; of the first reviews' rows it dropped 4 of 21 that are no defect, and 8 of 110 that are one; rows without a word 22
+  k3.1-pro, codex with the new launches: defects added 109; own rows that are no defect 20 of 140
+  gemini-helium-high, claude: defects added 74; own rows that are no defect 16 of 108; of the first reviews' rows it dropped 5 of 10 that are no defect, and 5 of 143 that are one; rows without a word 0
+  gemini-helium-high, codex: defects added 60; own rows that are no defect 45 of 114; of the first reviews' rows it dropped 4 of 8 that are no defect, and 8 of 123 that are one; rows without a word 22
+  gemini-helium-high, codex with the new launches: defects added 76; own rows that are no defect 53 of 140
+5. who finds what
+  k3.1-pro, first launches: added only by Claude 8, only by Codex 14
+  k3.1-pro: never in the 30 runs of Claude 14: calibrate_merge_alone, calibrate_together, cli_warning, cohere_overflow, late_error, matrix_vector, open_waiter, openai_other_model, partial_space, reembed_two_stamps, score_order, score_type, skipped_write, underflow_policy
+  k3.1-pro: never in the 18 launches of Codex 11: broken_pipe, counter_write, hash_bucket, joiner, memoryview_vector, numpy_number, old_hit, readme_signature, recall_size, reembed_chain, update_interval
+  gemini-helium-high, first launches: added only by Claude 8, only by Codex 6
+  gemini-helium-high: never in the 30 runs of Claude 6: cli_warning, cohere_overflow, matrix_vector, open_waiter, reembed_two_stamps, skipped_write
+  gemini-helium-high: never in the 18 launches of Codex 11: broken_pipe, counter_write, joiner, memoryview_vector, numpy_number, old_hit, readme_signature, recall_size, scores_mapping, update_interval, zero_candidates
+6. afterwards: three more readings of the 42 defects that a judge accepts; none of them is the result
+  what 2.0.5 does about the 42: {'cured': 22, 'words': 5, 'left': 13, 'warning': 2}
+  of the 13 left: yes in the first reading 0, in at least one later reading 7: calibrate_together, cohere_overflow, float32_check, hash_bucket, joiner, late_error, partial_space
+  first and second agree on 37 of 42; with the same number of yes placed at random, 25.0
+  first and blind agree on 28 of 42; with the same number of yes placed at random, 23.3
+  second and blind agree on 31 of 42; with the same number of yes placed at random, 25.0
+  all three agree on 27, 21 of them yes
+  the blind readers were sure on 15 of 42
+  added only by a Claude, first launches: 10; yes in the three readings 7, 9, 6
+  added only by a Codex, first launches: 14; yes in the three readings 5, 8, 9
+  added by both, first launches: 14; yes in the three readings 12, 12, 10
+  added only by a Claude, with the new launches: 10; yes in the three readings 7, 9, 6
+  added only by a Codex, with the new launches: 14; yes in the three readings 5, 8, 9
+  added by both, with the new launches: 14; yes in the three readings 12, 12, 10
+ first reading: yes to 28 of 42; 23 of the 27 that both judges accept, 5 of the 15 that one accepts
+  1. one launch each: Claude adds 4.67, Codex 3.07; Codex minus Claude -1.60, from -2.85 to -0.40, p=0.0160: a second Claude adds more
+      by pair: -1 -1 -2 +1 -7 -2 +2 -3 -1 +1 -1 -2 -1 -5 -2  (Codex ahead 3, Claude ahead 12, equal 0)
+  2. a stopped Codex launched again: Claude adds 4.67, Codex 3.87; Codex minus Claude -0.80, from -1.60 to +0.00, p=0.0722: no difference shown
+      by pair: -1 -1 -2 +1 -3 -2 +2 +1 -1 +1 -1 -2 -1 -1 -2  (Codex ahead 4, Claude ahead 11, equal 0)
+     the guard: only the last launch of Codex: Claude adds 4.67, Codex 3.87; Codex minus Claude -0.80, from -1.60 to +0.00, p=0.0722: no difference shown
+      by pair: -1 -1 -2 +1 -3 -2 +2 +1 -1 +1 -1 -2 -1 -1 -2  (Codex ahead 4, Claude ahead 11, equal 0)
+  afterwards: question 1 without the 3 pairs whose first Codex was stopped: -0.75, p=0.1240: no difference shown
+  1. one launch each: one verdict of the 42 changed is enough for 9 of them
+      no difference shown: broken_pipe, calibrate_together, late_error, open_waiter, partial_space, provider_cancel, relative_path, shared_list, skipped_write
+      every way to judge the 8 that no judge accepts: {'a second Claude adds more': 117, 'no difference shown': 139}
+  2. a stopped Codex launched again: one verdict of the 42 changed is enough for 9 of them
+      a second Claude adds more: calibrate_merge_alone, error_text, hash_bucket, joiner, not_real_number, openai_other_model, openai_unwraps, scores_mapping, stale_sizes
+      every way to judge the 8 that no judge accepts: {'no difference shown': 238, 'a second Claude adds more': 18}
+ second reading: yes to 33 of 42; 26 of the 27 that both judges accept, 7 of the 15 that one accepts
+  1. one launch each: Claude adds 5.13, Codex 4.27; Codex minus Claude -0.87, from -2.40 to +0.60, p=0.3008: no difference shown
+      by pair: +1 -1 -2 +2 -7 +0 +2 -3 -1 +3 +0 +0 +0 -6 -1  (Codex ahead 4, Claude ahead 7, equal 4)
+  2. a stopped Codex launched again: Claude adds 5.13, Codex 5.33; Codex minus Claude +0.20, from -0.60 to +1.00, p=0.7295: no difference shown
+      by pair: +1 -1 -2 +2 -1 +0 +2 +2 -1 +3 +0 +0 +0 -1 -1  (Codex ahead 5, Claude ahead 6, equal 4)
+     the guard: only the last launch of Codex: Claude adds 5.13, Codex 5.33; Codex minus Claude +0.20, from -0.60 to +1.00, p=0.7295: no difference shown
+      by pair: +1 -1 -2 +2 -1 +0 +2 +2 -1 +3 +0 +0 +0 -1 -1  (Codex ahead 5, Claude ahead 6, equal 4)
+  afterwards: question 1 without the 3 pairs whose first Codex was stopped: +0.25, p=0.7031: no difference shown
+  1. one launch each: one verdict of the 42 changed is enough for 0 of them
+      every way to judge the 8 that no judge accepts: {'no difference shown': 256}
+  2. a stopped Codex launched again: one verdict of the 42 changed is enough for 1 of them
+      a second Codex adds more: late_error
+      every way to judge the 8 that no judge accepts: {'no difference shown': 252, 'a second Codex adds more': 4}
+ blind reading: yes to 28 of 42; 21 of the 27 that both judges accept, 7 of the 15 that one accepts
+  1. one launch each: Claude adds 4.27, Codex 4.40; Codex minus Claude +0.13, from -1.50 to +1.75, p=0.9326: no difference shown
+      by pair: +2 +1 -1 +3 -6 -2 +3 -1 +0 +3 +1 +3 +2 -6 +0  (Codex ahead 8, Claude ahead 5, equal 2)
+  2. a stopped Codex launched again: Claude adds 4.27, Codex 5.33; Codex minus Claude +1.07, from +0.00 to +2.15, p=0.0759: no difference shown
+      by pair: +2 +1 -1 +3 -2 -2 +3 +4 +0 +3 +1 +3 +2 -1 +0  (Codex ahead 9, Claude ahead 4, equal 2)
+     the guard: only the last launch of Codex: Claude adds 4.27, Codex 5.20; Codex minus Claude +0.93, from -0.10 to +2.00, p=0.0933: no difference shown
+      by pair: +2 +1 -1 +3 -2 -2 +3 +2 +0 +3 +1 +3 +2 -1 +0  (Codex ahead 9, Claude ahead 4, equal 2)
+  afterwards: question 1 without the 3 pairs whose first Codex was stopped: +1.25, p=0.0469: a second Codex adds more
+  1. one launch each: one verdict of the 42 changed is enough for 0 of them
+      every way to judge the 8 that no judge accepts: {'no difference shown': 256}
+  2. a stopped Codex launched again: one verdict of the 42 changed is enough for 10 of them
+      a second Codex adds more: broken_pipe, hash_bucket, joiner, memoryview_vector, numpy_id, numpy_number, partial_space, provider_cancel, shared_list, skipped_write
+      every way to judge the 8 that no judge accepts: {'no difference shown': 125, 'a second Codex adds more': 131}

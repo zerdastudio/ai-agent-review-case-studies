@@ -1,0 +1,62 @@
+defect	blind	sure	rule	quote	where
+broken_pipe	yes	sure	1	The command line exits with 0 when the model separates the pairs (and the thresholds you pass fit), 1 when it does not	README.md:193-194
+calibrate_merge_alone	yes	unsure	1	Use the thresholds `calibrate` suggests for your model and your pairs, not the ones above. Without arguments the store uses `update_distance=0.15` and `merge_distance=0.30`	README.md:130-131
+calibrate_together	yes	unsure	1	It measures what the store measures: float32 unit vectors, and texts without spaces at the edges.	CHANGELOG.md:39
+cli_setup	yes	sure	1	The command line exits with 0 when the model separates the pairs (and the thresholds you pass fit), 1 when it does not, 2 when nothing was measured because of the setup (no key, no SDK, a missing or incomplete pairs file), and 3 when the embedding calls failed.	README.md:193-195
+cli_warning	yes	unsure	1	The command line exits with 0 when the model separates the pairs (and the thresholds you pass fit), 1 when it does not, 2 when nothing was measured because of the setup (no key, no SDK, a missing or incomplete pairs file),	README.md:193-194
+cohere_overflow	yes	sure	1	`remember` raises `ValueError` for a confidence that is an integer too long for a float. It raised `OverflowError`. So does `recall` for such a score from a reranker.	CHANGELOG.md:63-64
+counter_write	no	unsure	none	`ValueError` (k below 1), `EmbeddingError`	README.md:163
+distance	yes	sure	1	It measures what the store measures: float32 unit vectors, and texts without spaces at the edges.	CHANGELOG.md:39
+distance	yes	sure	1	Cosine distances between unit vectors. `calibrate` measures with this too.	store.py:95
+error_text	yes	unsure	1	When the main embedding provider fails, the backup answers;	README.md:55
+float32_check	yes	unsure	1	an empty vector, or one of zeros (in float32)	embedders.py:121
+float32_check	yes	unsure	1	Vectors with very small numbers, when they are not refused as zeros, are stored with the right length.	CHANGELOG.md:58
+hash_bucket	yes	sure	1	Texts that share words come out close, and that is all it knows	embedders.py:81
+joiner	yes	sure	1	Words are still what stands between spaces and punctuation.	CHANGELOG.md:68
+late_error	yes	unsure	1	A call still at work when the store closes finishes or raises `StoreClosed`, even if another call has opened the store again	README.md:170-171
+late_error	yes	unsure	1	if the store was closed meanwhile, the call ends here	store.py:170-171
+matrix_vector	yes	sure	3 and 1	The vector and its stamp. The size is checked here too: a chain of the user's own may not look at `known`.	store.py:317
+memoryview_vector	yes	sure	1	A reply that is not a list, or with the wrong number of vectors, vectors of uneven length, or a vector that is not a list of finite numbers with some length to it counts as a failure, and the next embedder is tried	embedders.py:128-129
+moved_same_text	yes	sure	1	and one rewritten by a merge comes back with its new text (its score is the one given to the old text), unless the merge moved it to another space: then it is left out too.	store.py:482-484
+moved_same_text	yes	sure	1	returns one merged meanwhile with its new text, unless the merge moved it to another space.	CHANGELOG.md:52-53
+not_real_number	yes	unsure	1	An embedder that returns a mapping, a set or a string, as its whole reply or as one of the vectors, or a vector of strings or booleans, now counts as failed, and the chain goes on.	CHANGELOG.md:55-56
+numpy_id	yes	unsure	1	`KeyError` (unknown id)	README.md:165
+numpy_id	yes	unsure	1	a list of dicts: `text`, `reason`, `ts`, oldest first (empty for an unknown id)	README.md:166
+numpy_number	yes	sure	1	`ValueError` (empty text, confidence outside 0-1), `EmbeddingError`	README.md:162
+numpy_number	yes	sure	1	{name} must be a number from 0 to 1, not {value!r}	store.py:58
+old_hit	no	unsure	none	What changed while the reranker was working: a memory forgotten meanwhile is left out, and one rewritten by a merge comes back with its new text	store.py:482-483
+open_waiter	yes	sure	1	A call still waiting for the store gets StoreClosed.	store.py:264
+open_waiter	yes	sure	1	`close` waits for them too; a call still waiting for the store when it closes gets `StoreClosed`.	README.md:205-206
+open_waiter	yes	sure	1	a call made after `close` opens it again.	README.md:171
+openai_dimensions	no	unsure	none	If a backup wrote first under the primary's stamp, the store keeps the backup's size until you `reembed` with the primary, or until no active memory has that size.	README.md:152-154
+openai_other_model	yes	unsure	1	every vector is stamped with the model that made it	README.md:9-10
+openai_other_model	yes	unsure	1	Vectors from different models are never compared: the numbers would look fine and mean nothing.	README.md:139-140
+openai_unwraps	yes	unsure	1	An embedder that returns a mapping, a set or a string, as its whole reply or as one of the vectors, or a vector of strings or booleans, now counts as failed, and the chain goes on. The keys of a mapping could be stored as if they were the vector.	CHANGELOG.md:55-57
+partial_space	no	unsure	none	%s has vectors of %s sizes in this file: only the most common is used; run reembed	store.py:200
+partial_space	no	unsure	none	The vector size of each stamp in this file: the most common one, if a stamp has two.	store.py:194
+provider_cancel	yes	unsure	1	When the main embedding provider fails, the backup answers	README.md:55
+readme_signature	no	unsure	none	`remember(text, confidence=0.5)`	README.md:162
+readme_signature	no	unsure	none	`recall(query, k=5, min_confidence=0.0, reranker=None, candidates=None)`	README.md:163
+recall_size	yes	unsure	1	the store only compares vectors that share both, and it refuses a vector whose size differs from the one its stamp already has here (the chain then tries the next embedder).	store.py:119-120
+reembed_chain	no	unsure	none	| `reembed(embedder, batch=64)` | how many memories changed | `ValueError` (batch), `EmbeddingError` |	README.md:168
+reembed_stops	no	unsure	none	A `reembed` that fails halfway leaves two spaces; run it again.	README.md:209
+reembed_stops	no	unsure	none	If it fails halfway, the memories done so far are in the new space and the rest in the old ones.	store.py:423
+reembed_stops	no	unsure	none	`reembed` moves everything into one space.	README.md:151
+reembed_two_stamps	yes	unsure	1	`reembed` moves everything into one space.	README.md:151
+reembed_two_stamps	yes	unsure	1	so they all share its space	store.py:419
+relative_path	no	unsure	none	a call made after `close` opens it again.	README.md:171
+score_order	no	unsure	none	Any object with `async rerank(query, documents) -> list[float]` works.	rerank.py:4
+score_type	no	sure	none	So does `recall` for such a score from a reranker.	CHANGELOG.md:64
+scores_mapping	no	sure	none	Any object with `async rerank(query, documents) -> list[float]` works.	rerank.py:4
+shared_list	yes	unsure	1	The first embedder that answers with the right number of finite vectors of even length wins	README.md:135-136
+shared_list	yes	unsure	1	A reply that is not a list, or with the wrong number of vectors, [...]	embedders.py:128
+shared_list	yes	unsure	1	counts as a failure, and the next embedder is tried	embedders.py:129
+skipped_write	no	unsure	none	how many memories changed	README.md:168
+skipped_write	no	unsure	none	a merge keeps the old text in its history	README.md:10-11
+stale_sizes	yes	sure	1	the store keeps the backup's size until you `reembed` with the primary, or until no active memory has that size.	README.md:153-154
+stale_sizes	yes	sure	1	An answer whose size differs from the size its stamp already has in the store is refused too	README.md:136-137
+underflow_policy	no	unsure	none	Vectors with very small numbers, when they are not refused as zeros, are stored with the right length.	CHANGELOG.md:58
+unicode_forms	no	unsure	none	`HashingEmbedder` and `OverlapReranker`, the toys for tests and demos, read the letters and vowel signs of every alphabet, and not only ASCII. Words are still what stands between spaces and punctuation.	CHANGELOG.md:67-68
+unicode_forms	no	unsure	none	Texts that share words come out close, and that is all it knows	embedders.py:81
+update_interval	yes	sure	1	A duplicate farther apart than a paraphrase is no longer a problem, since a paraphrase may be an update.	CHANGELOG.md:45
+zero_candidates	yes	unsure	1	With a reranker, the closest `candidates` (default 3k, and never fewer than `k`) are reordered by its scores	store.py:478-479

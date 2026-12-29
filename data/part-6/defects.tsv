@@ -1,0 +1,51 @@
+defect	what
+broken_pipe	if the reader of the output closes first, a good model exits 1
+calibrate_blank	calibrate measures a pair with a text of spaces only, which the store refuses
+calibrate_duplicate	the discriminates flag of the calibration is true when a duplicate is farther away than an unrelated pair
+calibrate_merge_alone	without duplicates, calibrate can suggest a merge threshold below the default update threshold: the store refuses to start
+calibrate_together	calibrate embeds all the texts in one batch, the store one at a time: with some models the distances differ
+cancelled_count	a recall cancelled while it waits for a lock still counts a use of the memory
+cli_setup	a setup error that was not foreseen, such as a wrong address, exits 1 instead of 2
+cli_warning	with warnings treated as errors, the calibration command exits 1 before it starts
+cohere_overflow	a score from Cohere that is too large raises OverflowError instead of ValueError
+cohere_reply	a document that Cohere's reply leaves out gets a score of 0.0 that nobody gave
+counter_write	recall fails if it cannot write the counter of uses: a locked or read-only file
+distance	the float32 distance between two texts changes with how many memories are compared, and a vector may not be at zero from itself: near a threshold, the wrong decision
+error_text	if the text of a provider's error cannot be written, the chain stops instead of trying the backup
+fewer_than_k	a memory forgotten during the rerank is dropped, and recall gives fewer than k although others exist
+float32_check	a vector of very small numbers, not zero, is refused as zero
+forget_twice	forgetting a memory twice writes its text in the history twice
+fractional_k	a number of candidates that is not whole sends the whole store to the reranker
+hash_bucket	in the test embedder two words can cancel out, and texts that share words look far apart
+joiner	an invisible joiner or a soft hyphen splits a word in the test embedder
+late_error	a call under way during close raises the provider's error instead of StoreClosed
+matrix_vector	a user's own embedder that gives a matrix writes a broken row: from then on that space cannot be read
+memoryview_vector	a memoryview of bytes passes as a vector
+moved_same_text	during the rerank, a memory that a merge moves to another space with the same text comes back, and should not
+not_real_number	a complex number from numpy passes the check, and its imaginary part is lost
+numpy_id	a memory id of a numpy type is not recognised: empty history, KeyError from get and forget
+numpy_number	a confidence of a numpy type is refused
+old_hit	a memory reinforced during the rerank comes back with its old confidence, or with its old stamp after a reembed
+open_waiter	a remember queued behind close, during the first opening, reopens the store and writes, instead of raising StoreClosed
+openai_dimensions	if the endpoint ignores the size asked for, the vector is stored under that stamp, and the right ones are refused afterwards
+openai_order	order indexes that are not Python integers are ignored, and vectors can go to the wrong texts
+openai_other_model	if another model answers behind the same name, the stamp does not change, and vectors of two models are compared
+openai_unwraps	the OpenAI embedder turns a dictionary or bytes into a list before the check: of a dictionary, the keys are stored
+partial_space	after a reembed stopped halfway to another size under the same stamp, recall in the new space raises EmbeddingError
+provider_cancel	a request cancelled by the provider comes out as CancelledError, and the backup is not tried
+readme_signature	the README's table shows two arguments without saying that they must be passed by name
+recall_size	with an embedder that gives a vector of the wrong size, recall comes back empty instead of raising
+reembed_chain	reembed called with a chain raises AttributeError
+reembed_stops	a text that the provider always refuses stops reembed at the same point every time: the memories after it never move
+reembed_two_stamps	if the model's name changes between two batches, reembed reports success and leaves two spaces
+relative_path	a relative path is resolved at every opening: after a close and a change of folder, the store opens another file, empty
+score_order	whole-number scores beyond 2**53 become equal, and the lower one can win
+score_type	a score of None raises TypeError instead of ValueError
+scores_mapping	a dictionary of scores is accepted, and its keys are used
+shared_list	the chain gives every embedder the same list of texts: if one changes it and then fails, the backup embeds another text
+skipped_write	if an SQL trigger skips the write, remember still says add or merge, and a merge can lose the old text
+stale_sizes	the sizes of the vectors are read before waiting for the embedder: if they change meanwhile, recall fails or comes back empty, and remember can be refused
+underflow_policy	with numpy set to raise on underflow, a good vector raises FloatingPointError
+unicode_forms	an accented word written in two Unicode forms is read as two words by the test tools
+update_interval	if a duplicate is farther away than a paraphrase, calibrate refuses thresholds that work
+zero_candidates	candidates=0 is taken as not given

@@ -1,0 +1,43 @@
+defect	first	second	blind	in_2_0_5	why
+broken_pipe	yes	yes	yes	cured	exit 1 means that the model does not separate, and here it does; seldom seen
+calibrate_merge_alone	yes	yes	yes	words	it suggests a threshold that the store refuses on its own, and the report does not say so
+calibrate_together	no	no	yes	left	an embedder that gives a text a different vector according to its neighbours is itself broken, and no threshold holds
+cli_setup	yes	yes	yes	cured	the README says 2 for a setup error, and it exits 1
+cli_warning	yes	yes	yes	cured	warnings need not be treated as errors to see it: the command written in the README prints a RuntimeWarning to everybody
+cohere_overflow	no	yes	yes	left	the changelog promises ValueError from recall for a score that is an integer too long for a float; with the library's own CohereReranker it is OverflowError
+counter_write	yes	yes	no	cured	a read fails because a counter cannot be written, while opening already foresees a read-only file
+distance	yes	yes	yes	cured	the same pair changes distance with the number of rows, by up to 2.4e-7; it matters only when the threshold is less than a millionth away
+error_text	yes	yes	yes	cured	the chain promises to try the backup, and stops while writing the error
+float32_check	no	no	yes	left	the changelog says so, the refusal is clear and the chain goes on; no model that we know of gives numbers of 1e-25
+hash_bucket	no	yes	yes	left	the docstring says that texts that share words come out close, and here they do not; it is an embedder for tests
+joiner	no	yes	yes	left	the changelog says that words are what stands between spaces and punctuation, and an invisible joiner is neither; it is a tool for tests
+late_error	no	no	yes	left	the README says that it finishes or raises StoreClosed: it finishes, with its own error, and has written nothing
+matrix_vector	yes	yes	yes	cured	it writes a broken row, and that space can no longer be read
+memoryview_vector	yes	yes	yes	cured	the chain refuses bytes and bytearray, and the same bytes pass as a memoryview
+moved_same_text	yes	yes	yes	words	against the letter of the docstring; harmless, since a right memory comes back with its text
+not_real_number	yes	yes	yes	cured	the chain promises finite numbers, and loses the imaginary part without a word
+numpy_id	yes	yes	yes	cured	SQLite receives a block of bytes, and the history of a memory that exists comes back empty without a word
+numpy_number	yes	yes	yes	cured	the message says something false: 0.5 is between 0 and 1
+old_hit	yes	yes	no	cured	the updated row has been read, but the new confidence is used only if the text changed
+open_waiter	no	yes	yes	words	the README says that a call still waiting when the store closes gets StoreClosed; another sentence said that a call after close reopens, and the README of 2.0.5 now says which one holds
+openai_dimensions	yes	yes	no	warning	the size asked for is known, and a vector of another size gets a stamp that says something false
+openai_other_model	yes	yes	yes	warning	the README promises that every vector carries the model that made it, and the real name arrives in the reply and is not looked at
+openai_unwraps	yes	yes	yes	cured	the chain promises to refuse a dictionary, and list() hides it; seldom seen
+partial_space	no	yes	no	left	the README says that during a reembed a store with the new embedder sees the memories already moved; with the same stamp and another size it gets an error
+provider_cancel	yes	yes	yes	cured	the caller was not cancelled, and the backup worked
+readme_signature	yes	yes	no	words	the table shows a signature that does not work
+recall_size	yes	yes	yes	cured	the docstring of the store says that a different size is refused: remember does it, recall is silent
+reembed_chain	yes	yes	no	cured	the README calls the chain embedder, and reembed's argument too: who follows it gets an error that explains nothing
+reembed_stops	yes	yes	no	cured	the README says to run it again, and running it again always stops on the same text
+reembed_two_stamps	yes	yes	yes	cured	the docstring says that they all share one space; seldom, since the name must change halfway
+relative_path	yes	yes	no	cured	the README says that a call after close reopens the same store
+score_order	no	no	no	left	the contract says a list of floats, and in a float those two numbers are the same
+score_type	no	no	no	left	None is not a score: the error is clear, nothing is lost, and ValueError is not promised there
+scores_mapping	no	no	no	left	the contract says a list; the check is promised for embedders, not for rerankers
+shared_list	yes	yes	yes	cured	the backup must answer on the same text, and it can receive another
+skipped_write	no	no	no	left	it takes a trigger that somebody else put in the file to skip the writes on purpose: the schema belongs to the library
+stale_sizes	yes	yes	yes	cured	the refusal is decided on old sizes: the backup then writes a duplicate that the main model does not see
+underflow_policy	no	no	no	left	the user asked numpy to stop there: the error is the one asked for
+unicode_forms	no	no	no	left	no sentence of the library speaks of the two Unicode forms, and they are tools for tests
+update_interval	yes	yes	yes	words	in part: the message prints a reversed interval, while refusing the threshold is prudent, since an update drops the new text
+zero_candidates	yes	yes	yes	cured	never fewer than k is promised: with 0 it should give k, and it gives 3k
