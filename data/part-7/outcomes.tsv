@@ -1,0 +1,51 @@
+defect	accepted_by	said_of_2_0_5	outcome_2_0_6	since	note
+broken_pipe	both	cured	corrected	2.0.5	2 of its 7 cases end with an error of their own on 2.0.5 and 2.0.6: they read a line that the cured command no longer prints. With only that read made safe (cases/part-7/adapted) they exit 1 on 2.0.4 and 0 on the other two
+calibrate_blank	none		left		
+calibrate_duplicate	none		left		
+calibrate_merge_alone	k3.1-pro	words	documented	2.0.5	the message of calibrate says so since 2.0.5
+calibrate_together	k3.1-pro	left	documented	2.0.6	the README and a docstring say so since 2.0.6
+cancelled_count	none		left		
+cli_setup	both	cured	corrected	2.0.5	
+cli_warning	both	cured	corrected	2.0.5	
+cohere_overflow	both	left	corrected	2.0.6	
+cohere_reply	none		left		
+counter_write	both	cured	corrected	2.0.5	
+distance	both	cured	corrected	2.0.5	
+error_text	both	cured	corrected	2.0.5	
+fewer_than_k	none		left		
+float32_check	k3.1-pro	left	corrected	2.0.6	
+forget_twice	none		left		
+fractional_k	none		left		
+hash_bucket	k3.1-pro	left	documented	2.0.6	a docstring says so since 2.0.6
+joiner	both	left	corrected	2.0.6	
+late_error	k3.1-pro	left	corrected	2.0.6	
+matrix_vector	both	cured	corrected	2.0.5	
+memoryview_vector	both	cured	corrected	2.0.5	
+moved_same_text	both	words	in_part	2.0.5	the memory still comes back; since 2.0.5 with the stamp of the space it moved to, and 4 of its 21 cases, which looked for the old stamp, exit 0
+not_real_number	both	cured	corrected	2.0.5	
+numpy_id	both	cured	corrected	2.0.5	
+numpy_number	both	cured	corrected	2.0.5	
+old_hit	both	cured	corrected	2.0.5	1 of its 15 cases shows two behaviours at once: the confidence is right now, and it still exits 1 for moved_same_text
+open_waiter	both	words	documented	2.0.5	the README says so since 2.0.5
+openai_dimensions	both	warning	documented	2.0.5	a warning in the log since 2.0.5
+openai_order	none		left		
+openai_other_model	k3.1-pro	warning	documented	2.0.5	a warning in the log since 2.0.5
+openai_unwraps	both	cured	corrected	2.0.5	
+partial_space	k3.1-pro	left	corrected	2.0.6	
+provider_cancel	both	cured	corrected	2.0.5	
+readme_signature	both	words	documented	2.0.5	the README says so since 2.0.5
+recall_size	both	cured	corrected	2.0.5	
+reembed_chain	k3.1-pro	cured	corrected	2.0.5	
+reembed_stops	k3.1-pro	cured	corrected	2.0.5	
+reembed_two_stamps	both	cured	corrected	2.0.5	
+relative_path	both	cured	corrected	2.0.5	
+score_order	k3.1-pro	left	left		
+score_type	k3.1-pro	left	left		
+scores_mapping	gemini-helium-high	left	left		
+shared_list	both	cured	corrected	2.0.5	
+skipped_write	both	left	left		
+stale_sizes	both	cured	corrected	2.0.5	
+underflow_policy	k3.1-pro	left	left		
+unicode_forms	gemini-helium-high	left	corrected	2.0.6	
+update_interval	both	words	documented	2.0.5	the message of calibrate and the README say so since 2.0.5
+zero_candidates	gemini-helium-high	cured	corrected	2.0.5	

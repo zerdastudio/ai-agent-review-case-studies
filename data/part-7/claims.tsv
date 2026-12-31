@@ -1,0 +1,37 @@
+claim	where	known	what
+broken_pipe	list	no	if the reader of the output closes first, a good model exits 1
+call_after_close	outside	no	a call made after close, while that close still waits for a write, gets StoreClosed instead of opening the store again
+cli_setup	list	no	a setup error that was not foreseen, such as a wrong address, exits 1 instead of 2
+cohere_reply	list	no	a document that Cohere's reply leaves out gets a score of 0.0 that nobody gave
+counter_write	list	no	recall fails if it cannot write the counter of uses: a locked or read-only file
+distance	list	no	the float32 distance between two texts changes with how many memories are compared, and a vector may not be at zero from itself: near a threshold, the wrong decision
+distance_underflow	outside	no	with numpy set to raise on underflow, calibrate fails on the distance between two very close texts
+float32_check	list	no	a vector of very small numbers, not zero, is refused as zero
+forget_twice	list	no	forgetting a memory twice writes its text in the history twice
+hash_bucket	list	no	in the test embedder two words can cancel out, and texts that share words look far apart
+interval_text	outside	no	calibrate refuses a threshold and prints, rounded, an interval that contains it
+late_error	list	no	a call under way during close raises the provider's error instead of StoreClosed
+memoryview_vector	list	no	a memoryview of bytes passes as a vector
+merge_into_forgotten	outside	no	if another store on the same file forgets the memory while the merger works, the merged text is written into the forgotten memory, and no search finds it
+merger_cancel	outside	no	a request cancelled inside the merger comes out as CancelledError: remember looks cancelled, and a TaskGroup ends without an error
+moved_same_text	list	no	during the rerank, a memory that a merge moves to another space with the same text comes back, and should not
+not_real_number	list	no	a complex number from numpy passes the check, and its imaginary part is lost
+numpy_id	list	no	a memory id of a numpy type is not recognised: empty history, KeyError from get and forget
+numpy_number	list	no	a confidence of a numpy type is refused
+old_hit	list	no	a memory reinforced during the rerank comes back with its old confidence, or with its old stamp after a reembed
+openai_dimensions	list	no	if the endpoint ignores the size asked for, the vector is stored under that stamp, and the right ones are refused afterwards
+openai_unwraps	list	no	the OpenAI embedder turns a dictionary or bytes into a list before the check: of a dictionary, the keys are stored
+provider_cancel	list	no	a request cancelled by the provider comes out as CancelledError, and the backup is not tried
+query_during_reembed	outside	no	during a reembed to another size under the same stamp, in a chain with a fallback, a query goes to the old size first, although a new memory goes to the new one
+readme_signature	list	no	the README's table shows two arguments without saying that they must be passed by name
+recall_size	list	no	with an embedder that gives a vector of the wrong size, recall comes back empty instead of raising
+reembed_stops	list	yes	a text that the provider always refuses stops reembed at the same point every time: the memories after it never move
+relative_path	list	yes	a relative path is resolved at every opening: after a close and a change of folder, the store opens another file, empty
+shared_list	list	no	the chain gives every embedder the same list of texts: if one changes it and then fails, the backup embeds another text
+skipped_write	list	yes	if an SQL trigger skips the write, remember still says add or merge, and a merge can lose the old text
+stale_sizes	list	no	the sizes of the vectors are read before waiting for the embedder: if they change meanwhile, recall fails or comes back empty, and remember can be refused
+stop_words	outside	no	the test embedder leaves out common words, "not" among them: a sentence and its negation can be at distance 0
+underflow_policy	list	no	with numpy set to raise on underflow, a good vector raises FloatingPointError
+unicode_forms	list	no	an accented word written in two Unicode forms is read as two words by the test tools
+update_interval	list	no	if a duplicate is farther away than a paraphrase, calibrate refuses thresholds that work
+zero_candidates	list	no	candidates=0 is taken as not given

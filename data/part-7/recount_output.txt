@@ -1,0 +1,29 @@
+1. The 398 cases, by exit
+   2.0.4: 1 398
+   2.0.5: 0 249, 1 147, error 2
+   2.0.6: 0 285, 1 111, error 2
+
+2. The 42 defects that at least one judge accepted, on 2.0.6
+   corrected  28  accepted by both judges 21, by one 7  since 2.0.5 22, 2.0.6 6
+   in_part     1  accepted by both judges  1, by one 0  since 2.0.5 1
+   documented  8  accepted by both judges  4, by one 4  since 2.0.5 6, 2.0.6 2
+   left        5  accepted by both judges  1, by one 4
+   in all     42
+   the 8 that no judge accepted: left 8
+
+3. What 2.0.5 was said to do about them (part 6), and what 2.0.6 does
+   cured    corrected 22
+   warning  documented 2
+   words    documented 4, in_part 1
+   left     corrected 6, documented 2, left 5
+
+4. Outcomes that the exits alone would not give
+   broken_pipe: exits 0 5, error 2; in the table: corrected
+   old_hit: exits 0 14, 1 1; in the table: corrected
+
+5. The 205 cases of part 5 on the versions of zerda-llm-router, by exit
+   2.1.1: 0 181, 1 24; defects still shown: 13 of 37
+   2.1.2: 0 203, 1 2; defects still shown: 0 of 37
+   2.1.3: 0 203, 1 2; defects still shown: 0 of 37
+   2.1.4: 0 203, 1 2; defects still shown: 0 of 37
+   2.1.5: 0 203, 1 2; defects still shown: 0 of 37

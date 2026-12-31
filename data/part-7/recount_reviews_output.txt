@@ -1,0 +1,51 @@
+1. the reviews (30) and their cases (217, 217 rows)
+  2.0.4: 15 reviews, {'whole': 15}; claims 23, of them outside the list of the 50: 0; reviews that left nothing: 0
+  2.0.6: 15 reviews, {'cut': 1, 'whole': 14}; claims 15, of them outside the list of the 50: 7; reviews that left nothing: 0
+  pairs split by a stop of ours: 0 
+2. the judges
+  k3.1-pro on 2.0.4: accepts 19 of 23, serious 13; of the 4 false claims it accepts 0
+  k3.1-pro on 2.0.6: accepts 10 of 15, serious 4; of the 4 false claims it accepts 0
+  gemini-helium-high on 2.0.4: accepts 22 of 23, serious 18; of the 4 false claims it accepts 0
+  gemini-helium-high on 2.0.6: accepts 10 of 15, serious 5; of the 4 false claims it accepts 0
+3. the main number: accepted defects of 2.0.6 outside the list of the 50
+  k3.1-pro: 4 in all, 0.80 for each review; serious 1
+      already in 2.0.4: 3, serious 1: call_after_close, merger_cancel, query_during_reembed
+      not seen in 2.0.4: 1, serious 0: distance_underflow
+      it cannot be said: 0, serious 0
+      beside it, outside the list in the reviews of 2.0.4: 0, serious 0
+  gemini-helium-high: 4 in all, 0.87 for each review; serious 2
+      already in 2.0.4: 3, serious 2: call_after_close, interval_text, query_during_reembed
+      not seen in 2.0.4: 1, serious 0: distance_underflow
+      it cannot be said: 0, serious 0
+      beside it, outside the list in the reviews of 2.0.4: 0, serious 0
+4. the rule, on all the accepted defects of a review
+  the rule, k3.1-pro: 2.0.4 8.27, 2.0.6 3.33 a review; difference -4.93, from -6.00 to -3.90, p=0.0000: fewer
+  the rule, gemini-helium-high: 2.0.4 9.40, 2.0.6 3.40 a review; difference -6.00, from -7.10 to -4.90, p=0.0000: fewer
+  THE WORDS: a review of 2.0.6 finds fewer defects
+  beside it: without the 8 documented only, k3.1-pro: 2.0.4 7.13, 2.0.6 3.33 a review; difference -3.80, from -4.80 to -2.85, p=0.0000: fewer
+  beside it: without the 8 documented only, gemini-helium-high: 2.0.4 8.20, 2.0.6 3.40 a review; difference -4.80, from -5.85 to -3.75, p=0.0000: fewer
+  beside it: serious ones, k3.1-pro: 2.0.4 5.80, 2.0.6 1.00 a review; difference -4.80, from -5.60 to -4.00, p=0.0000: fewer
+  beside it: serious ones, gemini-helium-high: 2.0.4 7.67, 2.0.6 1.13 a review; difference -6.53, from -7.40 to -5.70, p=0.0000: fewer
+5. the 50 of part 6, found again on 2.0.6
+  left: 2 of 5: skipped_write, underflow_policy
+  documented: 0 of 8
+  in_part: 0 of 1
+  corrected: 4 of 28: broken_pipe, distance, late_error, reembed_stops
+  refused by both judges then: 2 of 8: cohere_reply, forget_twice
+  and on 2.0.4, all together: 23 of 50
+6. what we knew already, on our private list
+  2.0.4, k3.1-pro, outside: 0 accepted, known to us 0, new to us 0
+  2.0.4, k3.1-pro, list: 19 accepted, known to us 1, new to us 18
+  2.0.4, gemini-helium-high, outside: 0 accepted, known to us 0, new to us 0
+  2.0.4, gemini-helium-high, list: 22 accepted, known to us 1, new to us 21
+  2.0.6, k3.1-pro, outside: 4 accepted, known to us 0, new to us 4
+  2.0.6, k3.1-pro, list: 6 accepted, known to us 2, new to us 4
+  2.0.6, gemini-helium-high, outside: 4 accepted, known to us 0, new to us 4
+  2.0.6, gemini-helium-high, list: 6 accepted, known to us 2, new to us 4
+7. the small check: six claims with the same scripts, the README before and after
+  calibrate_merge_alone: k3.1-pro yes 2 of 3 on 2.0.4, 1 of 3 on 2.0.6; gemini-helium-high yes 0 of 3 on 2.0.4, 0 of 3 on 2.0.6
+  calibrate_together: k3.1-pro yes 2 of 3 on 2.0.4, 0 of 3 on 2.0.6; gemini-helium-high yes 0 of 3 on 2.0.4, 0 of 3 on 2.0.6
+  hash_bucket: k3.1-pro yes 3 of 3 on 2.0.4, 0 of 3 on 2.0.6; gemini-helium-high yes 0 of 3 on 2.0.4, 0 of 3 on 2.0.6
+  open_waiter: k3.1-pro yes 3 of 3 on 2.0.4, 1 of 3 on 2.0.6; gemini-helium-high yes 3 of 3 on 2.0.4, 0 of 3 on 2.0.6
+  readme_signature: k3.1-pro yes 3 of 3 on 2.0.4, 0 of 3 on 2.0.6; gemini-helium-high yes 3 of 3 on 2.0.4, 0 of 3 on 2.0.6
+  update_interval: k3.1-pro yes 2 of 3 on 2.0.4, 0 of 3 on 2.0.6; gemini-helium-high yes 3 of 3 on 2.0.4, 0 of 3 on 2.0.6
